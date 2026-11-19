@@ -38,14 +38,75 @@
    "data": "GEIPAN's legal notice reserves all rights and forbids extraction of its content beyond private or educational copies, so we don't copy its cases. Search them on geipan.fr.",
    "links": [{"name": "GEIPAN at CNES", "url": "https://cnes.fr/projets/geipan"}, {"name": "GEIPAN case search", "url": "https://www.geipan.fr/fr/recherche/cas"}]},
 
-  {"code": "br", "slug": "brazil", "name": "Brazil",
+  {
+   "code": "br",
+   "slug": "brazil",
+   "name": "Brazil",
+   "seo_title": "Brazil UFO files: what the Air Force released and how to read it",
+   "seo_desc": "Brazil's Air Force has sent 800+ UFO records to the National Archives since 2008, including the 1986 Night of the UFOs. What's in them and how to read them.",
    "bodies": "Brazilian Air Force (COMAER); Operação Prato (1977 to 1978); Arquivo Nacional",
    "body": [
-     "Brazil's Air Force investigated the lights over Colares in 1977 and 1978 (Operação Prato) and scrambled jets on the \"official night of UFOs\" in May 1986, when radar tracked objects over São Paulo and Rio.",
-     "Since 2008 the Air Force has sent its UFO records to the National Archives, where the Objeto Voador Não Identificado fund holds hundreds of reports from 1952 to 2016. The Air Force says it now only receives and catalogues reports."
+    "Brazil's Air Force investigated the lights over Colares in 1977 and 1978 (Operação Prato) and scrambled jets on the \"official night of UFOs\" in May 1986, when radar tracked objects over São Paulo and Rio.",
+    "Since 2008 the Air Force has sent its UFO records to the National Archives (the Arquivo Nacional), which keeps them as the Objeto Voador Não Identificado fund, reference BR DFANBSB ARX. In 2018 the archive counted 743 records dated 1952 to 2016, made up of reports, questionnaires, letters, photos, drawings, video, audio and press clippings. It keeps growing. In March 2026 an archive staff member told SBT News that the Air Force sends about 60 new dossiers a year and the fund had passed 800 documents. The Air Force says it now only receives and catalogues reports."
+   ],
+   "sections": [
+    {
+     "h": "The Night of the UFOs, May 19, 1986",
+     "p": [
+      "On May 19, 1986, 21 unidentified objects were reported over the states of São Paulo, Rio de Janeiro, Minas Gerais and Goiás by civilian and military witnesses. Air Force air defence radar picked some of them up as well, and five fighter jets were sent to intercept. Flight controller Sérgio Mota said later that sometimes the pilots could see a target that radar couldn't, and sometimes it was the other way around.",
+      "Four days later the Minister of Aeronautics, Brigadier Octávio Júlio Moreira Lima, held a press conference with the pilots and controllers in the room. \"Technically, I would tell you that we have no explanation,\" he said, and he promised a full dossier within 30 days. The Air Force report is dated June 2, 1986 but it wasn't released until September 25, 2009. It says the Command was \"of the opinion that the phenomena are solid and reflect, in a certain way, intelligence, due to the ability to follow and maintain a distance from observers.\""
+     ]
+    },
+    {
+     "h": "How to read Brazil's UFO files",
+     "p": [
+      "The fund is free to read online through SIAN, the National Archives' information system, at sian.an.gov.br. You need an account, and the login asks for a CPF (Brazil's taxpayer number) and a password. Once you're signed in, open Favoritos and pick \"Objeto voador não identificado\". The records and the site are in Portuguese.",
+      "The archive adds a caution of its own. A UFO in these files is anything in the sky that wasn't identified right away, so plenty of the records will turn out to be satellites, drones, balloons or natural phenomena."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "Has Brazil released its UFO files?",
+     "a": "Yes. Since 2008 the Brazilian Air Force has passed its UFO records to the National Archives in batches, and they're open to the public as the Objeto Voador Não Identificado fund."
+    },
+    {
+     "q": "How many UFO files has Brazil released?",
+     "a": "The National Archives counted 743 records in 2018, dated 1952 to 2016. In March 2026 an archive staff member said the fund had passed 800 documents and gets about 60 new dossiers from the Air Force each year."
+    },
+    {
+     "q": "Where can I read Brazil's UFO files?",
+     "a": "On SIAN, the National Archives' online system, at sian.an.gov.br. It needs a free account. After signing in, open Favoritos and choose \"Objeto voador não identificado\"."
+    },
+    {
+     "q": "What was Brazil's Night of the UFOs?",
+     "a": "On May 19, 1986, 21 unidentified objects were reported over four Brazilian states and tracked on Air Force radar, and five fighter jets were sent after them. The Minister of Aeronautics told reporters \"we have no explanation.\" The Air Force report came out in 2009."
+    },
+    {
+     "q": "Are the Operação Prato files public?",
+     "a": "Parts of them are. The National Archives fund includes some of the Air Force's 1977 Operação Prato material from Colares, along with the files on the 1986 jet chase."
+    }
    ],
    "data": "The fund is public but no reuse licence for bulk data is published, so we link to it.",
-   "links": [{"name": "Arquivo Nacional UFO fund", "url": "https://www.gov.br/arquivonacional/pt-br/canais_atendimento/imprensa/noticias/conheca-o-fundo-sobre-ovnis-do-arquivo-nacional"}]},
+   "links": [
+    {
+     "name": "Arquivo Nacional UFO fund",
+     "url": "https://www.gov.br/arquivonacional/pt-br/canais_atendimento/imprensa/noticias/conheca-o-fundo-sobre-ovnis-do-arquivo-nacional"
+    },
+    {
+     "name": "SIAN, the archive's search system",
+     "url": "https://sian.an.gov.br/"
+    },
+    {
+     "name": "Government of Brazil: Official UFO Night in Brazil",
+     "url": "https://www.gov.br/en/government-of-brazil/latest-news/2022/official-ufo-night-in-brazil"
+    },
+    {
+     "name": "SBT News on the fund (March 2026, Portuguese)",
+     "url": "https://sbtnews.sbt.com.br/noticia/brasil/arquivo-nacional-reune-mais-de-800-registros-de-ovn-is-no-brasil-e-debate-chega-ao-congresso-1"
+    }
+   ]
+  },
 
   {"code": "cl", "slug": "chile", "name": "Chile",
    "bodies": "CEFAA (1997 to 2021), SEFAA (2022 to now), part of the civil aviation authority DGAC",
