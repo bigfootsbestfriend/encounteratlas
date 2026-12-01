@@ -162,6 +162,7 @@ p { margin: 0 0 1em; }
 
 /* creature page */
 .creature-head-in { display: flex; gap: clamp(1.2rem, 4vw, 2.6rem); align-items: center; }
+.creature-head-in > * { min-width: 0; }
 .creature-head h1 { font-size: clamp(2.3rem, 6vw, 4rem); color: #F3F1DA; margin-bottom: .25rem; }
 .aka-line { font-style: italic; color: var(--lantern-2); margin-bottom: .7rem; }
 @media (max-width: 600px) { .creature-head-in { flex-direction: column; align-items: flex-start; } }
@@ -698,7 +699,7 @@ body.mapper .map-full-bar [data-locate] { position: static; flex: none; margin-l
 
 /* Under 900px the nav wraps onto extra rows (three with a phone's larger text setting), so a pinned header
    would cover a third of the screen. Let it scroll away there; it stays pinned on wider screens. */
-@media (max-width: 900px) { .top { position: relative; } .facts { top: 12px; } }
+@media (max-width: 900px) { .top { position: relative; } }
 
 /* Witness story cards (creature pages, /stories/) */
 .ws-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: .9rem; margin: .8rem 0 1.6rem; }

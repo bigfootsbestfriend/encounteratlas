@@ -3,16 +3,16 @@
 
 /* ---- painted card hero ---- */
 .ccard { flex: none; width: clamp(240px, 27vw, 310px); position: static; }
-.ccard-in { display: grid; }
-.ccard-face { border-radius: 16px; background: var(--spruce-2); border: 3px solid var(--lantern);
+.ccard-in { display: grid; grid-template-columns: minmax(0, 1fr); }
+.ccard-face { min-width: 0; max-width: 100%; border-radius: 16px; background: var(--spruce-2); border: 3px solid var(--lantern);
   box-shadow: 0 0 0 5px var(--spruce-2), 0 14px 34px rgba(0, 0, 0, .45); padding: 8px; }
 .ccard-front { display: flex; flex-direction: column; cursor: default; }
 .ccard-front img { display: block; width: 100%; height: auto; aspect-ratio: 1164 / 832; flex: 1 1 auto; min-height: 0; object-fit: cover;
   border-radius: 10px; background: #0E1D18; }
-.ccard-name { margin: .5rem .2rem .1rem; font: 700 1.15rem/1.15 var(--display); color: #F3F1DA; display: flex; justify-content: space-between;
-  align-items: baseline; gap: .5rem; }
+.ccard-name { margin: .5rem .2rem .1rem; font: 700 1.15rem/1.15 var(--display); color: #F3F1DA; display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: center; gap: .3rem .5rem; }
 .ccard-name small { font: 700 .68rem var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--spruce); background: var(--lantern);
-  border-radius: 999px; padding: .12rem .5rem; white-space: nowrap; }
+  border-radius: 999px; padding: .12rem .5rem; max-width: 100%; white-space: normal; text-align: center; }
 .ccard.cat-hominid .ccard-name small { background: var(--c-hominid); } .ccard.cat-canid .ccard-name small { background: var(--c-canid); }
 .ccard.cat-winged .ccard-name small { background: var(--c-winged); } .ccard.cat-aquatic .ccard-name small { background: var(--c-aquatic); }
 .ccard.cat-entity .ccard-name small { background: var(--c-entity); } .ccard.cat-fae .ccard-name small { background: var(--c-fae); }
@@ -21,7 +21,7 @@
 .ccard-back { background: #F3F1DA; color: var(--ink); border-color: var(--lantern); padding: .8rem .9rem; margin-top: 1rem; display: flex; flex-direction: column; }
 .ccard-bh { margin: 0 0 .35rem; font: 700 1.05rem/1.2 var(--display); color: var(--spruce); border-bottom: 2px dashed rgba(19, 38, 31, .2); padding-bottom: .35rem; }
 .ccard-back dl { margin: 0; display: grid; gap: .3rem; font-size: .82rem; line-height: 1.3; }
-.ccard-back dl div { display: grid; grid-template-columns: 5.6rem 1fr; gap: .4rem; }
+.ccard-back dl div { display: grid; grid-template-columns: 5.6rem minmax(0, 1fr); gap: .4rem; }
 .ccard-back dt { font-weight: 700; color: var(--muted-l); }
 .ccard-back dd { margin: 0; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .ccard-links { margin: auto 0 0; padding-top: .6rem; display: flex; flex-wrap: wrap; gap: .4rem; }
