@@ -169,7 +169,7 @@ p { margin: 0 0 1em; }
 @media (max-width: 860px) { .creature-body { grid-template-columns: 1fr; } .facts { order: -1; } }
 .prose { max-width: 68ch; font-size: 1.075rem; line-height: 1.7; }
 .prose h2:first-child { margin-top: 0; }
-.facts { background: #fff; border-radius: var(--r-md); padding: 1.1rem 1.2rem; align-self: start; border: 1px solid var(--mist-2); position: sticky; top: 76px; }
+.facts { background: #fff; border-radius: var(--r-md); padding: 1.1rem 1.2rem; align-self: start; border: 1px solid var(--mist-2); }
 .facts dl { margin: 0; }
 .facts div { padding: .55rem 0; border-bottom: 1px solid var(--mist); }
 .facts div:last-child { border-bottom: 0; }

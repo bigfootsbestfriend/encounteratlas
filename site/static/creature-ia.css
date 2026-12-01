@@ -2,7 +2,7 @@
    Tokens come from site.css. Everything here also reads fine with JS off (the card's back just sits under the front). */
 
 /* ---- painted card hero ---- */
-.ccard { flex: none; width: clamp(240px, 27vw, 310px); }
+.ccard { flex: none; width: clamp(240px, 27vw, 310px); position: static; }
 .ccard-in { display: grid; }
 .ccard-face { border-radius: 16px; background: var(--spruce-2); border: 3px solid var(--lantern);
   box-shadow: 0 0 0 5px var(--spruce-2), 0 14px 34px rgba(0, 0, 0, .45); padding: 8px; }
@@ -167,3 +167,4 @@
   .tl-cards li { margin-left: 1rem; padding: .8rem .9rem; }
   .tl-cards li::before { left: calc(-1rem - 9px); }
 }
+
