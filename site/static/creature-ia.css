@@ -107,7 +107,7 @@
 /* No transition while flip mode switches on, so the card never turns until someone taps it */
 .ccard.ccard-still .ccard-face, .ccard.ccard-still .ccard-face * { transition: none !important; }
 /* "Flip me for info" tag on the front of the card */
-.ccard-hint { position: absolute; top: .6rem; right: .6rem; z-index: 2; display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .7rem;
+.ccard-hint { position: absolute; top: .6rem; left: .6rem; z-index: 2; display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .7rem;
   border-radius: 999px; background: var(--lantern); color: var(--ink, #13261F); font-weight: 700; font-size: .8rem; line-height: 1.1;
   box-shadow: 0 3px 10px rgba(0,0,0,.35); pointer-events: none; }
 .ccard-hint::before { content: ""; width: 11px; height: 11px; border: 2px solid currentColor; border-radius: 50%; border-right-color: transparent; }
