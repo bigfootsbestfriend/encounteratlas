@@ -38,6 +38,38 @@
           EA.h('a', { href: `${EA.BASE}/report/?edit=${R.id}`, text: 'Edit' })));
       }
     }
+
+    // UGC moderation controls: readers can flag a report for review or hide it on this device.
+    const HKEY = 'ea-hidden-reports';
+    const getHidden = () => { try { return JSON.parse(localStorage.getItem(HKEY) || '[]'); } catch { return []; } };
+    const setHidden = (arr) => { try { localStorage.setItem(HKEY, JSON.stringify([...new Set(arr)].slice(-200))); } catch {} };
+    const storyEl = root.querySelector('.story, article, .rep-story') || root;
+    const modBar = EA.h('div', { class: 'rep-mod-bar' });
+    const flagBtn = EA.h('button', { type: 'button', class: 'btn btn-quiet rep-mod-btn', text: 'Report this entry' });
+    const hideBtn = EA.h('button', { type: 'button', class: 'btn btn-quiet rep-mod-btn', text: 'Hide on this device' });
+    const modMsg = EA.h('span', { class: 'hint' });
+    const applyHidden = (isHid) => {
+      root.classList.toggle('rep-hidden', isHid);
+      hideBtn.textContent = isHid ? 'Unhide report' : 'Hide on this device';
+      if (isHid) modMsg.textContent = 'This report is hidden on your device.';
+    };
+    flagBtn.addEventListener('click', async () => {
+      flagBtn.disabled = true;
+      modMsg.textContent = 'Sending report to moderator...';
+      const res = await EA.api('/api/flag', { method: 'POST', body: { item: 'r:' + pid, kind: 'abuse', reason: 'Flagged by reader' }, auth: false });
+      modMsg.textContent = res.status === 200 ? 'Flagged for moderator review. Thank you.' : 'Could not send flag right now.';
+      if (res.status !== 200) flagBtn.disabled = false;
+    });
+    hideBtn.addEventListener('click', () => {
+      const list = getHidden();
+      const on = !list.includes(pid);
+      setHidden(on ? [...list, pid] : list.filter((x) => x !== pid));
+      applyHidden(on);
+      if (!on) modMsg.textContent = 'Report restored.';
+    });
+    modBar.append(flagBtn, hideBtn, modMsg);
+    if (storyEl !== root) storyEl.after(modBar); else root.append(modBar);
+    if (getHidden().includes(pid)) applyHidden(true);
   };
   if (window.EA) start();
   else window.addEventListener('load', start);

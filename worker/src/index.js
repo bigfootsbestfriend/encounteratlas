@@ -104,6 +104,7 @@ async function api(req, env, url, ctx) {
   if (p === '/api/auth/code' && m === 'POST') return authCode(req, env);
   if (p === '/api/me' && m === 'GET') return me(req, env);
   if (p === '/api/me' && m === 'PATCH') return updateMe(req, env);
+  if (p === '/api/me' && m === 'DELETE') return deleteMe(req, env);
   if (p === '/api/reports' && m === 'POST') return submit(req, env, ctx);
   if (p === '/api/reports' && m === 'GET') return listReports(env, url);
   if (p === '/api/reports.geojson' && m === 'GET') return geojson(env);
@@ -259,6 +260,17 @@ async function updateMe(req, env) {
   const b = await body(req);
   await env.DB.prepare('UPDATE users SET name = ?1 WHERE id = ?2').bind(line(b.name, 40), u.id).run();
   return json({ state: 'ok' });
+}
+
+async function deleteMe(req, env) {
+  const u = await session(req, env);
+  await env.DB.batch([
+    env.DB.prepare("UPDATE reports SET user_id = NULL, anonymous = 1, display_name = '' WHERE user_id = ?1").bind(u.id),
+    env.DB.prepare('DELETE FROM votes WHERE user_id = ?1').bind(u.id),
+    env.DB.prepare('DELETE FROM flags WHERE user_id = ?1').bind(u.id),
+    env.DB.prepare('DELETE FROM users WHERE id = ?1').bind(u.id),
+  ]);
+  return json({ state: 'deleted' });
 }
 
 // New accounts count for less until they're older or have done something real.
@@ -774,11 +786,20 @@ async function aiFlag(env, item, uid) {
 }
 
 async function flag(req, env) {
-  const u = await session(req, env);
   const b = await body(req);
   const item = String(b.item || '');
-  if (b.kind !== 'ai') fail(400, 'kind');
+  const kind = String(b.kind || '');
+  if (kind !== 'ai' && kind !== 'abuse') fail(400, 'kind');
   if (!(await resolveItem(env, item))) fail(404, 'not_found');
+  if (kind === 'abuse') {
+    const u = await session(req, env, false);
+    const iph = await hash(env, clientIp(req, env));
+    if (await rateLimited(env, [[`flag-abuse|${u ? 'u|' + u.id : 'ip|' + iph}`, 15, 86400]])) fail(429, 'slow');
+    const note = line(b.reason, 200) || 'Flagged by a reader for review';
+    await setFlag(env, item, 'abuse', note, false);
+    return json({ state: 'ok' });
+  }
+  const u = await session(req, env);
   if (await rateLimited(env, [[`flag|u|${u.id}`, 30, 86400]])) fail(429, 'slow');
   const fresh = await aiFlag(env, item, u.id);
   return json({ state: fresh ? 'ok' : 'already' });

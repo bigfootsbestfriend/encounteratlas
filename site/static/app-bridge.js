@@ -35,6 +35,28 @@
   // The splash screen hides itself after 2.5 s; on a quick connection the page is ready sooner.
   if (P.SplashScreen) quiet(P.SplashScreen.hide({ fadeOutDuration: 200 }));
 
+  // ---------- Native bottom tab bar (app-only, thumb-friendly navigation) ----------
+  const addTabBar = () => {
+    if (!document.body || document.querySelector('.app-tabs')) return;
+    const p = location.pathname, q = location.search;
+    const tabs = [
+      { href: '/near-me/', label: 'Near Me', on: p.startsWith('/near-me/'), ico: '<path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/>' },
+      { href: '/map/', label: 'Map', on: p.startsWith('/map/'), ico: '<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/>' },
+      { href: '/cards/', label: 'Cards', on: p.startsWith('/cards/') || p.startsWith('/creatures/'), ico: '<rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h4"/>' },
+      { href: '/report/', label: 'Report', on: p.startsWith('/report/'), ico: '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>' },
+      { href: '/reports/?me=1', label: 'Account', on: p.startsWith('/reports/') && q.includes('me='), ico: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 19.5c1.5-3.2 4-4.8 7-4.8s5.5 1.6 7 4.8"/>' },
+    ];
+    const nav = document.createElement('nav');
+    nav.className = 'app-tabs';
+    nav.setAttribute('aria-label', 'App navigation');
+    nav.innerHTML = tabs.map((t) =>
+      `<a href="${t.href}"${t.on ? ' aria-current="page"' : ''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${t.ico}</svg><span>${t.label}</span></a>`
+    ).join('');
+    document.body.append(nav);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addTabBar);
+  else addTabBar();
+
   // ---------- Back button ----------
   if (P.App) {
     P.App.addListener('backButton', (e) => {

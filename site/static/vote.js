@@ -682,6 +682,33 @@
     }
     const out = h('button', { type: 'button', class: 'btn btn-quiet', text: 'Sign out' });
     out.addEventListener('click', () => { signOut(); location.href = page(); });
+    const delBtn = h('button', { type: 'button', class: 'btn btn-quiet acct-del-btn', text: 'Delete account' });
+    const delConfirm = h('div', { class: 'acct-del-box', hidden: true });
+    const delMsg = h('span', { class: 'hint' });
+    const delYes = h('button', { type: 'button', class: 'btn acct-del-yes', text: 'Yes, permanently delete my account' });
+    const delNo = h('button', { type: 'button', class: 'btn btn-quiet', text: 'Cancel' });
+    delConfirm.append(
+      h('p', { text: 'This permanently deletes your Encounter Atlas account and votes, and removes your name from any reports you sent. This cannot be undone.' }),
+      h('div', { class: 'acct-del-acts' }, delYes, delNo),
+      delMsg,
+    );
+    delBtn.addEventListener('click', () => { delConfirm.hidden = !delConfirm.hidden; });
+    delNo.addEventListener('click', () => { delConfirm.hidden = true; });
+    delYes.addEventListener('click', async () => {
+      delYes.disabled = true;
+      delMsg.textContent = 'Deleting account...';
+      const d = await api('/api/me', { method: 'DELETE' });
+      if (d.status === 200) {
+        signOut();
+        mist().replaceChildren(
+          h('p', { class: 'lede-dark', text: 'Your account has been permanently deleted.' }),
+          h('p', {}, h('a', { class: 'btn', href: `${BASE}/near-me/`, text: 'Back to Near Me' })),
+        );
+      } else {
+        delYes.disabled = false;
+        delMsg.textContent = 'Could not delete account right now. Please try again.';
+      }
+    });
     const save = h('button', { type: 'button', class: 'btn btn-quiet', text: 'Save' });
     save.addEventListener('click', async () => {
       const s = await api('/api/me', { method: 'PATCH', body: { name: nameIn.value } });
@@ -693,7 +720,8 @@
       h('h2', { text: 'Reports you sent' }),
       r.data.reports.length ? list : h('p', {}, 'None yet. ', h('a', { href: `${BASE}/report/`, text: 'Report an encounter' }), '.'),
       h('p', { class: 'hint', text: u.weight < 1 ? 'New accounts\' votes count a little less for the first week, or until a report of yours is approved. It keeps throwaway accounts from swinging results.' : '' }),
-      h('p', {}, out));
+      h('div', { class: 'acct-actions' }, out, delBtn),
+      delConfirm);
   }
 
   if (qs.get('signin')) handleSignin(qs.get('signin'));
