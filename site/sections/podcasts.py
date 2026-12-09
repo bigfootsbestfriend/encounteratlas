@@ -443,4 +443,5 @@ def build(ctx):
         ctx.write(f'/podcasts/creature/{slug}/', ctx.page(
             f'/podcasts/creature/{slug}/', f'Podcast episodes about {c["name"]}', body,
             f'The best podcast episodes about {c["name"]}' + (f' ({", ".join(c["aliases"][:2])})' if c['aliases'] else '') +
-            f': {len(eps)} picks from shows like {", ".join(dict.fromkeys(e["show"] for e in eps[:3]))}.', head_extra=pp_head))
+            f': {len(eps)} picks from shows like {", ".join(dict.fromkeys(e["show"] for e in eps[:3]))}.',
+            head_extra=pp_head, noindex=len(eps) < 8))
