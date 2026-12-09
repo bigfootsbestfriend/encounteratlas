@@ -60,56 +60,53 @@ def fieldmap(bg=None, pad=0, bold=1.0, contours=True):
 
 
 def mothman_crest(bg=None, pad=0, bold=False):
-    """Mothman wings & glowing eyes field-guide shield crest (Mike's pick, 2026-12-09, concept J)."""
+    """High-contrast Mothman wings & glowing eyes shield crest (readable at 32-42px navbar and 16px favicon)."""
     k = (200 - 2 * pad) / 200
     s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">'
     if bg:
         s += f'<rect width="200" height="200" rx="40" fill="{bg}"/>'
     s += f'<g transform="translate({pad} {pad}) scale({k})">'
-    # Outer cream silhouette (shield + sweeping wing shoulders)
-    shield_outer = 'M100 10 C122 25 148 33 172 34 L172 52 C188 47 196 54 192 67 C187 82 178 93 169 101 C166 138 143 172 100 192 C57 172 34 138 31 101 C22 93 13 82 8 67 C4 54 12 47 28 52 L28 34 C52 33 78 25 100 10 Z'
-    shield_dark = 'M100 20 C120 33 143 40 163 41 L163 102 C160 135 139 164 100 182 C61 164 40 135 37 102 L37 41 C57 40 80 33 100 20 Z'
-    shield_fill = 'M100 26 C118 38 139 45 157 46 L157 101 C154 131 135 157 100 175 C65 157 46 131 43 101 L43 46 C61 45 82 38 100 26 Z'
+    # Outer cream shield + sweeping wing shoulders (high contrast against dark #13261F header)
+    shield_outer = 'M100 8 C124 23 150 31 174 32 L174 49 C190 45 198 53 194 68 C189 84 180 96 170 104 C167 141 144 175 100 194 C56 175 33 141 30 104 C20 96 11 84 6 68 C2 53 10 45 26 49 L26 32 C50 31 76 23 100 8 Z'
+    shield_dark = 'M100 18 C121 31 144 38 164 39 L164 103 C161 136 140 165 100 184 C60 165 39 136 36 103 L36 39 C56 38 79 31 100 18 Z'
+    # Bright lantern-gold inner sky/moon backdrop so Mothman's dark silhouette pops at 36px!
+    shield_fill = 'M100 25 C119 37 140 44 157 45 L157 102 C154 132 135 158 100 176 C65 158 46 132 43 102 L43 45 C60 44 81 37 100 25 Z'
     s += f'<path d="{shield_outer}" fill="#F3F1DA"/>'
     s += f'<path d="{shield_dark}" fill="#11221B"/>'
-    s += f'<path d="{shield_fill}" fill="#234134"/>'
-    # Golden 4-point north star above Mothman's head
-    s += '<path d="M100 32 L104 46 L118 50 L104 54 L100 68 L96 54 L82 50 L96 46 Z" fill="#F2B33D"/>'
-    # Mothman dark silhouette (wings, antennae, body, legs)
+    s += f'<path d="{shield_fill}" fill="#F2B33D"/>'
+    # Warm cream full moon halo behind Mothman's head/upper chest for extra crisp separation
+    s += '<circle cx="100" cy="88" r="46" fill="#F8E7B5" opacity=".7"/>'
+    # Crisp dark-spruce star above Mothman's head
+    s += '<path d="M100 31 L104 43 L116 47 L104 51 L100 63 L96 51 L84 47 L96 43 Z" fill="#11221B"/>'
+    # Bold Mothman dark silhouette (wider, cleaner shape for small-size legibility)
     moth = (
-        # Upper wings
-        'M100 84 C122 65 156 50 184 57 C190 59 187 69 180 79 C168 95 150 108 128 112 '
-        # Right lower wing
-        'C146 116 154 129 144 140 C134 149 118 144 111 131 '
-        # Right leg & torso bottom
-        'C113 144 111 157 105 165 C103 158 102 151 100 148 '
-        'C98 151 97 158 95 165 C89 157 87 144 89 131 '
-        # Left lower wing
-        'C82 144 66 149 56 140 C46 129 54 116 72 112 '
-        # Left upper wing
-        'C50 108 32 95 20 79 C13 69 10 59 16 57 C44 50 78 65 100 84 Z'
+        'M100 84 C122 62 156 47 186 55 C192 57 190 69 182 81 C169 98 150 111 127 115 '
+        'C146 120 154 134 143 146 C133 155 117 149 110 135 '
+        'C112 148 110 161 104 170 C102 162 101 155 100 151 '
+        'C99 155 98 162 96 170 C90 161 88 148 90 135 '
+        'C83 149 67 155 57 146 C46 134 54 120 73 115 '
+        'C50 111 31 98 18 81 C10 69 8 57 14 55 C44 47 78 62 100 84 Z'
     )
     head_ant = (
-        'M84 82 C83 70 90 64 100 64 C110 64 117 70 116 82 '
-        'C116 92 109 99 100 99 C91 99 84 92 84 82 Z'
+        'M82 82 C81 69 89 62 100 62 C111 62 119 69 118 82 '
+        'C118 94 110 101 100 101 C90 101 82 94 82 82 Z'
     )
     s += f'<path d="{moth}" fill="#0E1C16"/>'
     s += f'<path d="{head_ant}" fill="#0E1C16"/>'
-    # Swept antennae
-    s += '<path d="M93 67 C89 58 84 53 78 51 M107 67 C111 58 116 53 122 51" fill="none" stroke="#0E1C16" stroke-width="4.5" stroke-linecap="round"/>'
-    # Burnt-amber upper & lower wing markings
+    # Bold swept antennae
+    s += '<path d="M92 66 C87 56 81 51 74 49 M108 66 C113 56 119 51 126 49" fill="none" stroke="#0E1C16" stroke-width="5.5" stroke-linecap="round"/>'
+    # Burnt-amber wing accents (clean bold crescents)
     if not bold:
-        s += '<path d="M123 82 C142 70 163 63 176 66 C168 82 152 94 132 98 C144 90 155 81 163 73 C149 74 136 80 123 82 Z" fill="#D96B2B"/>'
-        s += '<path d="M77 82 C58 70 37 63 24 66 C32 82 48 94 68 98 C56 90 45 81 37 73 C51 74 64 80 77 82 Z" fill="#D96B2B"/>'
-        s += '<path d="M119 119 C131 120 139 127 135 135 C129 139 121 135 117 127 C124 130 129 131 131 128 C131 125 126 122 119 119 Z" fill="#D96B2B"/>'
-        s += '<path d="M81 119 C69 120 61 127 65 135 C71 139 79 135 83 127 C76 130 71 131 69 128 C69 125 74 122 81 119 Z" fill="#D96B2B"/>'
-    else:
-        s += '<path d="M122 84 C143 70 164 62 178 66 C169 84 152 96 129 100 Z" fill="#D96B2B"/>'
-        s += '<path d="M78 84 C57 70 36 62 22 66 C31 84 48 96 71 100 Z" fill="#D96B2B"/>'
-    # Glowing red-orange Mothman eyes
-    er = '6.2' if bold else '5.2'
-    s += f'<ellipse cx="92" cy="83" rx="{er}" ry="3.8" transform="rotate(14 92 83)" fill="#E04728"/>'
-    s += f'<ellipse cx="108" cy="83" rx="{er}" ry="3.8" transform="rotate(-14 108 83)" fill="#E04728"/>'
+        s += '<path d="M124 83 C144 69 165 62 178 65 C169 82 152 94 132 98 C144 90 156 81 164 73 C149 74 137 80 124 83 Z" fill="#D96B2B"/>'
+        s += '<path d="M76 83 C56 69 35 62 22 65 C31 82 48 94 68 98 C56 90 44 81 36 73 C51 74 63 80 76 83 Z" fill="#D96B2B"/>'
+    # Big, unmistakable glowing red-orange Mothman eyes
+    er = '7.4' if bold else '6.6'
+    ery = '5.2' if bold else '4.6'
+    s += f'<ellipse cx="90.5" cy="83" rx="{er}" ry="{ery}" transform="rotate(14 90.5 83)" fill="#FF4422"/>'
+    s += f'<ellipse cx="109.5" cy="83" rx="{er}" ry="{ery}" transform="rotate(-14 109.5 83)" fill="#FF4422"/>'
+    # Tiny bright specular glint in each eye so they really glow
+    s += '<circle cx="89" cy="81.5" r="1.6" fill="#FFE8B5"/>'
+    s += '<circle cx="108" cy="81.5" r="1.6" fill="#FFE8B5"/>'
     s += '</g></svg>'
     return s
 
