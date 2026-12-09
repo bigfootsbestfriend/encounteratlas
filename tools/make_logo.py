@@ -59,11 +59,66 @@ def fieldmap(bg=None, pad=0, bold=1.0, contours=True):
     return s
 
 
-w('logo-mark.svg', fieldmap())
-# Favicon: bigger Dogman, thick frame, no back ridge, so it still reads at 16px
-w('favicon.svg', fieldmap(bg='#13261F', pad=18, bold=1.5, contours=False))
-# App icon: full bleed (platforms add their own rounding), frame inset
-w('app-icon.svg', fieldmap(bg='#13261F', pad=26).replace('rx="40"', 'rx="0"'))
+def mothman_crest(bg=None, pad=0, bold=False):
+    """Mothman wings & glowing eyes field-guide shield crest (Mike's pick, 2026-12-09, concept J)."""
+    k = (200 - 2 * pad) / 200
+    s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">'
+    if bg:
+        s += f'<rect width="200" height="200" rx="40" fill="{bg}"/>'
+    s += f'<g transform="translate({pad} {pad}) scale({k})">'
+    # Outer cream silhouette (shield + sweeping wing shoulders)
+    shield_outer = 'M100 10 C122 25 148 33 172 34 L172 52 C188 47 196 54 192 67 C187 82 178 93 169 101 C166 138 143 172 100 192 C57 172 34 138 31 101 C22 93 13 82 8 67 C4 54 12 47 28 52 L28 34 C52 33 78 25 100 10 Z'
+    shield_dark = 'M100 20 C120 33 143 40 163 41 L163 102 C160 135 139 164 100 182 C61 164 40 135 37 102 L37 41 C57 40 80 33 100 20 Z'
+    shield_fill = 'M100 26 C118 38 139 45 157 46 L157 101 C154 131 135 157 100 175 C65 157 46 131 43 101 L43 46 C61 45 82 38 100 26 Z'
+    s += f'<path d="{shield_outer}" fill="#F3F1DA"/>'
+    s += f'<path d="{shield_dark}" fill="#11221B"/>'
+    s += f'<path d="{shield_fill}" fill="#234134"/>'
+    # Golden 4-point north star above Mothman's head
+    s += '<path d="M100 32 L104 46 L118 50 L104 54 L100 68 L96 54 L82 50 L96 46 Z" fill="#F2B33D"/>'
+    # Mothman dark silhouette (wings, antennae, body, legs)
+    moth = (
+        # Upper wings
+        'M100 84 C122 65 156 50 184 57 C190 59 187 69 180 79 C168 95 150 108 128 112 '
+        # Right lower wing
+        'C146 116 154 129 144 140 C134 149 118 144 111 131 '
+        # Right leg & torso bottom
+        'C113 144 111 157 105 165 C103 158 102 151 100 148 '
+        'C98 151 97 158 95 165 C89 157 87 144 89 131 '
+        # Left lower wing
+        'C82 144 66 149 56 140 C46 129 54 116 72 112 '
+        # Left upper wing
+        'C50 108 32 95 20 79 C13 69 10 59 16 57 C44 50 78 65 100 84 Z'
+    )
+    head_ant = (
+        'M84 82 C83 70 90 64 100 64 C110 64 117 70 116 82 '
+        'C116 92 109 99 100 99 C91 99 84 92 84 82 Z'
+    )
+    s += f'<path d="{moth}" fill="#0E1C16"/>'
+    s += f'<path d="{head_ant}" fill="#0E1C16"/>'
+    # Swept antennae
+    s += '<path d="M93 67 C89 58 84 53 78 51 M107 67 C111 58 116 53 122 51" fill="none" stroke="#0E1C16" stroke-width="4.5" stroke-linecap="round"/>'
+    # Burnt-amber upper & lower wing markings
+    if not bold:
+        s += '<path d="M123 82 C142 70 163 63 176 66 C168 82 152 94 132 98 C144 90 155 81 163 73 C149 74 136 80 123 82 Z" fill="#D96B2B"/>'
+        s += '<path d="M77 82 C58 70 37 63 24 66 C32 82 48 94 68 98 C56 90 45 81 37 73 C51 74 64 80 77 82 Z" fill="#D96B2B"/>'
+        s += '<path d="M119 119 C131 120 139 127 135 135 C129 139 121 135 117 127 C124 130 129 131 131 128 C131 125 126 122 119 119 Z" fill="#D96B2B"/>'
+        s += '<path d="M81 119 C69 120 61 127 65 135 C71 139 79 135 83 127 C76 130 71 131 69 128 C69 125 74 122 81 119 Z" fill="#D96B2B"/>'
+    else:
+        s += '<path d="M122 84 C143 70 164 62 178 66 C169 84 152 96 129 100 Z" fill="#D96B2B"/>'
+        s += '<path d="M78 84 C57 70 36 62 22 66 C31 84 48 96 71 100 Z" fill="#D96B2B"/>'
+    # Glowing red-orange Mothman eyes
+    er = '6.2' if bold else '5.2'
+    s += f'<ellipse cx="92" cy="83" rx="{er}" ry="3.8" transform="rotate(14 92 83)" fill="#E04728"/>'
+    s += f'<ellipse cx="108" cy="83" rx="{er}" ry="3.8" transform="rotate(-14 108 83)" fill="#E04728"/>'
+    s += '</g></svg>'
+    return s
+
+
+w('logo-mark.svg', mothman_crest())
+# Favicon: bolder wing accents and larger glowing eyes so it reads at 16-32px
+w('favicon.svg', mothman_crest(bg='#13261F', pad=10, bold=True))
+# App icon: full bleed (platforms add their own rounding)
+w('app-icon.svg', mothman_crest(bg='#13261F', pad=18).replace('rx="40"', 'rx="0"'))
 for px, name in ((192, 'app-192.png'), (512, 'app-512.png'), (180, 'apple-touch-icon.png')):
     subprocess.run(['rsvg-convert', '-w', str(px), '-h', str(px), '-o', os.path.join(S, name), os.path.join(S, 'app-icon.svg')], check=True)
 print('logo files written')

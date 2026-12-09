@@ -573,7 +573,6 @@ def page(path, title, body, desc='', body_class='', head_extra='', canonical=Tru
 <a class="skip" href="#main">Skip to content</a>{tools_top}
 <div class="print-brand" aria-hidden="true"><img src="{url('/static/logo-mark.svg')}" alt="" width="44" height="44"><div><b>Encounter Atlas</b><span>Cryptids, UFOs and close encounters, mapped</span></div><span class="pb-url">encounteratlas.com</span></div>
 <div class="print-foot" aria-hidden="true">Printed from encounteratlas.com{esc(path)} · Free to print and share · Report what you saw at encounteratlas.com/report</div>
-{'' if path in ('/map/', '/near-me/') else HELLO}
 <header class="top">
   <a class="brand" href="{url('/')}"><img class="mark" src="{url('/static/logo-mark.svg')}" alt="" width="42" height="42">Encounter Atlas</a>
   <nav class="nav" aria-label="Main" data-area="main-menu">{nav}</nav>
@@ -1159,6 +1158,14 @@ def build_creatures(creatures, by_slug):
     SZ_HUMAN = size_tools.human_item(STATIC, sz_data, sz_boxes)
     _fg = os.path.join(ROOT, 'data', 'famous_geo.json')
     ON_MAP = {f['creature'] for f in json.load(open(_fg, encoding='utf-8'))} if os.path.exists(_fg) else set()
+    _cmp = os.path.join(ROOT, 'data', 'compare.json')
+    CMP_LINK = {}
+    if os.path.exists(_cmp):
+        for _p in json.load(open(_cmp, encoding='utf-8')):
+            if _p['a'] in by_slug and _p['b'] in by_slug:
+                _u = url(f'/compare/{_p["a"]}-vs-{_p["b"]}/')
+                CMP_LINK.setdefault(_p['a'], (_u, by_slug[_p['b']]['name']))
+                CMP_LINK.setdefault(_p['b'], (_u, by_slug[_p['a']]['name']))
     TINT = {'human': '#7FA595', 'c': '#C9D3A4', 'me': '#F2B33D'}  # 'me': the person once a reader types their own height
 
     def card_hero(c, first_label, n_cases, n_ws):
@@ -1185,8 +1192,39 @@ def build_creatures(creatures, by_slug):
                 f'<div class="ccard-face ccard-back"><p class="ccard-bh">{nm}</p><dl aria-hidden="true">{dl}</dl>'
                 + (f'<p class="ccard-links">{links}</p>' if links else '') +
                 f'</div></div>'
-                f'<button type="button" class="ccard-flip" aria-pressed="false" hidden><span class="ccard-flip-ico" aria-hidden="true"></span>Flip the card</button>'
+                f'<button type="button" class="ccard-flip" aria-pressed="false" hidden><span class="ccard-flip-ico" aria-hidden="true"></span><span class="ccard-flip-t">Flip for quick facts</span></button>'
                 f'</div>')
+
+    def field_specs(c, first_label, n_cases, n_ws):
+        """Scannable 4-tile Field Specs strip (2x2 mobile, 4-up desktop) + one-click compare/size/map link."""
+        sl = c['slug']
+        ico_pin = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>'
+        ico_sz = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 18 18 4m-11 3 2 2m1-5 2 2m1 3 2 2m1-5 2 2"/></svg>'
+        ico_yr = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+        ico_log = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'
+        parts = []
+        if n_cases:
+            parts.append(f'{n_cases} {"case" if n_cases == 1 else "cases"}')
+        if n_ws:
+            parts.append(f'{n_ws} {"story" if n_ws == 1 else "stories"}')
+        log_val = ' · '.join(parts) if parts else esc(CATS[c['cat']][0])
+        tiles = [
+            (ico_pin, 'Where', c.get('region') or 'Worldwide'),
+            (ico_sz, 'Size', c.get('size') or 'Varies by report'),
+            (ico_yr, first_label, c.get('first') or 'Unknown'),
+            (ico_log, 'On file', log_val),
+        ]
+        dl = ''.join(f'<div class="fspec"><dt>{ic}{esc(k)}</dt><dd>{esc(v)}</dd></div>' for ic, k, v in tiles)
+        foot = []
+        if sl in CMP_LINK:
+            cu, other = CMP_LINK[sl]
+            foot.append(f'<a href="{cu}">Compare {esc(c["name"])} vs {esc(other)} &rarr;</a>')
+        if sl in SIZES:
+            foot.append(f'<a href="{url("/tools/size-comparison/?c=" + sl)}">Compare size &rarr;</a>')
+        elif sl in ON_MAP:
+            foot.append(f'<a href="{url("/map/?creature=" + sl)}">See on the map &rarr;</a>')
+        fhtml = f'<p class="fspecs-foot">{"".join(foot)}</p>' if foot else ''
+        return f'<section class="fspecs" aria-label="Field specs"><dl class="fspecs-grid">{dl}</dl>{fhtml}</section>'
 
     def size_wall(c):
         sl = c['slug']
@@ -1299,13 +1337,14 @@ def build_creatures(creatures, by_slug):
       {aka}
       <p class="lede">{esc(c['summary'])}</p>
       {f'<p class="lede-story"><a href="{first_story[0]}">Read the full story: {esc(first_story[1])}</a></p>' if first_story else ''}
-      {jump}
       {reads}
     </div>
   </div>
 </section>
+<div class="jump-bar"><div class="wrap">{jump}</div></div>
 <div class="band band-mist"><div class="wrap creature-body">
   <article class="prose">
+    {field_specs(c, first_label, len(c['famous']), nws)}
     {f'<p class="quick-answer"><strong>In short:</strong> {md_links(c["quick"])}</p>' if c.get('quick') else ''}
     <section class="blk blk-intro">
       {'<h2>The story</h2>' if kind(c) == 'single' else '<p class="blk-kick">The basics</p>'}

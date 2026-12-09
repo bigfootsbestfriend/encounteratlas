@@ -61,11 +61,6 @@ const eaTrack = (name, p) => { try { if (window.gtag) window.gtag('event', name,
   // Switch into flip mode with transitions off, so the card doesn't spin by itself on page load (Mike 2026-10-27).
   card.classList.add('ccard-still', 'flip-on');
   requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove('ccard-still')));
-  const hint = document.createElement('span');
-  hint.className = 'ccard-hint';
-  hint.setAttribute('aria-hidden', 'true');
-  hint.textContent = 'Flip me for info';
-  front.append(hint);
   btn.hidden = false;
   back.inert = true;
   let flips = 0;
@@ -73,6 +68,8 @@ const eaTrack = (name, p) => { try { if (window.gtag) window.gtag('event', name,
     const on = typeof to === 'boolean' ? to : !card.classList.contains('flipped');
     card.classList.toggle('flipped', on);
     btn.setAttribute('aria-pressed', String(on));
+    const lbl = btn.querySelector('.ccard-flip-t');
+    if (lbl) lbl.textContent = on ? 'Show card art' : 'Flip for quick facts';
     back.inert = !on;
     if (on && ++flips === 1) eaTrack('card_flip', { creature: location.pathname.split('/')[2] || '' });
   };
