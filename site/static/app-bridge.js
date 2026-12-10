@@ -19,11 +19,27 @@
   const EA = window.EAApp = { native: true, platform: C.getPlatform ? C.getPlatform() : 'android', push: false, version: '' };
 
   // iPhone: the app draws the page under the status bar (contentInset 'never'), so let the page reach the edges and pad
-  // for the safe areas itself (site.css .in-ios). Safari does this on its own; the WebView doesn't.
+  // for the safe areas itself (site.css .in-app / .in-ios). Safari does this on its own; the WebView doesn't.
   if (EA.platform === 'ios') {
     document.documentElement.classList.add('in-ios');
     const vp = document.querySelector('meta[name="viewport"]');
     if (vp && !/viewport-fit/.test(vp.content)) vp.content += ', viewport-fit=cover';
+  } else if (EA.platform === 'android') {
+    document.documentElement.classList.add('in-android');
+    // Android 15+ enforces edge-to-edge; if Capacitor's --safe-area-inset-top and CSS env() both report 0px,
+    // apply a 34px fallback so the status bar never overlaps the top header.
+    const checkInset = () => {
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:fixed;top:0;height:max(var(--safe-area-inset-top,0px),env(safe-area-inset-top,0px));pointer-events:none;visibility:hidden';
+      (document.body || document.documentElement).appendChild(probe);
+      const h = probe.getBoundingClientRect().height;
+      probe.remove();
+      if (h < 8) document.documentElement.style.setProperty('--ea-safe-top-fallback', '34px');
+      else document.documentElement.style.removeProperty('--ea-safe-top-fallback');
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', checkInset, { once: true });
+    else checkInset();
+    setTimeout(checkInset, 400);
   }
   EA.ready = (P.EaApp ? P.EaApp.info().catch(() => ({})) : Promise.resolve({})).then((i) => {
     // iOS builds always ship Firebase (AppDelegate swaps the APNs token for an FCM one); Android reports it via EaApp.

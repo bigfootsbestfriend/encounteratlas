@@ -876,15 +876,24 @@ select { max-width: 100%; }
 /* Google Play badge (Mike 2026-10-27: the app is live). Google's badge has its own clear space, so no extra padding. */
 .play-badge { display: inline-block; line-height: 0; }
 .play-badge img { height: 58px; width: auto; }
+.in-app {
+  --ea-safe-top: max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px), var(--ea-safe-top-fallback, 0px));
+  --ea-safe-bottom: max(var(--safe-area-inset-bottom, 0px), env(safe-area-inset-bottom, 0px));
+  scroll-padding-top: calc(72px + var(--ea-safe-top));
+}
 .in-app .play-badge, .in-app .foot-app, .in-app .nm-play, .in-app .mm-app, .in-app .app-band, .in-app .home-app, .in-app .foot { display: none !important; }
-.in-app body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
-.in-app .ea-dice { bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
-.in-ios body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
-.in-ios .top { padding-top: calc(.7rem + env(safe-area-inset-top)); }
+.in-app body { padding-bottom: calc(68px + var(--ea-safe-bottom)); }
+.in-app body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: var(--ea-safe-top); background: #13261F; z-index: 40; pointer-events: none; }
+.in-app .top { padding-top: calc(.7rem + var(--ea-safe-top)); }
+.in-app .ea-dice { bottom: calc(76px + var(--ea-safe-bottom)) !important; }
+.in-app .pp-bar { bottom: calc(60px + var(--ea-safe-bottom)) !important; z-index: 34 !important; padding-bottom: 10px !important; border-bottom: 1px solid rgba(242,179,61,.18); }
+.in-app body:has(.pp-bar) { padding-bottom: calc(164px + var(--ea-safe-bottom)); }
+.in-app body:has(.pp-bar) .ea-dice { bottom: calc(172px + var(--ea-safe-bottom)) !important; }
+.in-ios body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 
 /* Native-style bottom tab bar shown only inside the Capacitor Android/iOS apps (app-bridge.js) */
 .app-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; display: grid; grid-template-columns: repeat(5, 1fr);
-  background: #0E1D18; border-top: 1px solid rgba(242,179,61,.28); padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  background: #0E1D18; border-top: 1px solid rgba(242,179,61,.28); padding: 6px 4px calc(6px + var(--ea-safe-bottom));
   box-shadow: 0 -4px 18px rgba(0,0,0,.35); }
 .app-tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 48px;
   color: #A9BCA7; text-decoration: none; font: 700 .7rem/1 var(--body); letter-spacing: .02em; border-radius: 10px; }
