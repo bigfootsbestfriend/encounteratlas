@@ -264,9 +264,11 @@ async function mailReporter(env, r, kind, message) {
     approved: {
       subject: 'Your encounter report is live',
       heading: 'Your report is on the map',
-      paras: [`Thanks for sharing your encounter (<strong>${esc(about)}</strong>). It has been checked and is now live on Encounter Atlas, where other readers can see it and vote.`].concat(msgHtml ? [msgHtml] : []),
+      paras: [`Thanks for sharing your encounter (<strong>${esc(about)}</strong>). It has been checked and is now live on Encounter Atlas, where other readers can see it and vote.`]
+        .concat(msgHtml ? [msgHtml] : [])
+        .concat(['<span style="color:#5D6B62;font-size:14px">Using the free Encounter Atlas app? A quick review on <a href="https://play.google.com/store/apps/details?id=com.encounteratlas.app" style="color:#1E4A4F">Google Play</a> helps other cryptid and UFO fans find it.</span>']),
       button: { href: url, label: 'See your report' },
-      text: `Thanks for sharing your encounter (${about}). It's now live on Encounter Atlas.${message ? '\n\n' + message : ''}\n\n${url}`,
+      text: `Thanks for sharing your encounter (${about}). It's now live on Encounter Atlas.${message ? '\n\n' + message : ''}\n\n${url}\n\nUsing the free Encounter Atlas app? A quick review on Google Play helps other cryptid and UFO fans find it: https://play.google.com/store/apps/details?id=com.encounteratlas.app`,
     },
     rejected: {
       subject: 'About your encounter report',

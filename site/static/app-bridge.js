@@ -54,8 +54,48 @@
     ).join('');
     document.body.append(nav);
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addTabBar);
-  else addTabBar();
+
+  // ---------- Quiet in-app review card (3rd visit or first unlocked card; native 1-tap sheet when 2.2+ plugin present) ----------
+  const STORE_URL = EA.platform === 'ios'
+    ? 'https://apps.apple.com/app/id6827819312?action=write-review'
+    : 'https://play.google.com/store/apps/details?id=com.encounteratlas.app';
+  EA.requestReview = () => {
+    try { localStorage.setItem('ea-rated', '1'); } catch (e) {}
+    if (P.InAppReview && typeof P.InAppReview.requestReview === 'function') {
+      return P.InAppReview.requestReview().catch(() => { location.href = STORE_URL; });
+    }
+    window.open(STORE_URL, '_blank', 'noopener');
+    return Promise.resolve();
+  };
+  const addReviewCard = () => {
+    if (!location.pathname.startsWith('/near-me/')) return;
+    try {
+      const s = localStorage;
+      if (s.getItem('ea-rated')) return;
+      const snooze = Number(s.getItem('ea-rate-snooze') || 0);
+      if (snooze && Date.now() - snooze < 30 * 86400e3) return;
+      const opens = Number(s.getItem('ea-app-opens') || 0) + 1;
+      s.setItem('ea-app-opens', String(opens));
+      const cards = Object.keys(JSON.parse(s.getItem('ea-cards') || '{}')).length;
+      if (opens < 3 && cards < 1) return;
+      const host = document.querySelector('.nm-hub, .nm-tiles, main .wrap');
+      if (!host || document.querySelector('.ea-rate-card')) return;
+      const box = document.createElement('aside');
+      box.className = 'ea-rate-card';
+      box.setAttribute('aria-label', 'Rate Encounter Atlas');
+      box.innerHTML = '<p><b>Enjoying Encounter Atlas?</b> A quick 1-line rating helps other cryptid and UFO fans find this free, ad-free app.</p>'
+        + '<div class="ea-rate-acts"><button type="button" class="btn btn-sm ea-rate-go">Rate the app</button>'
+        + '<button type="button" class="btn btn-sm btn-quiet ea-rate-later">Later</button>'
+        + '<button type="button" class="btn btn-sm btn-quiet ea-rate-done">Already rated</button></div>';
+      box.querySelector('.ea-rate-go').addEventListener('click', () => { EA.requestReview(); box.remove(); });
+      box.querySelector('.ea-rate-later').addEventListener('click', () => { try { s.setItem('ea-rate-snooze', String(Date.now())); } catch (e) {} box.remove(); });
+      box.querySelector('.ea-rate-done').addEventListener('click', () => { try { s.setItem('ea-rated', '1'); } catch (e) {} box.remove(); });
+      host.after(box);
+    } catch (e) {}
+  };
+  const initAppUi = () => { addTabBar(); addReviewCard(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initAppUi);
+  else initAppUi();
 
   // ---------- Back button ----------
   if (P.App) {

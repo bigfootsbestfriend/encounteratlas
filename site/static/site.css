@@ -890,6 +890,11 @@ select { max-width: 100%; }
   color: #A9BCA7; text-decoration: none; font: 700 .7rem/1 var(--body); letter-spacing: .02em; border-radius: 10px; }
 .app-tabs a svg { width: 22px; height: 22px; }
 .app-tabs a[aria-current="page"], .app-tabs a:active { color: var(--lantern); }
+.ea-rate-card { margin: 1rem 0; padding: .95rem 1.1rem; border-radius: 14px; background: rgba(242,179,61,.1); border: 1.5px solid rgba(242,179,61,.38); color: #F3F1DA; }
+.ea-rate-card p { margin: 0 0 .7rem; font-size: .92rem; line-height: 1.45; }
+.ea-rate-card b { color: var(--lantern); }
+.ea-rate-acts { display: flex; flex-wrap: wrap; gap: .45rem; }
+.ea-rate-acts .btn-quiet { color: #D9E2D0 !important; border-color: rgba(243,241,218,.28) !important; background: transparent !important; }
 
 /* In-app account deletion & UGC report/hide controls (Apple Guidelines 5.1.1(v) + 1.2) */
 .acct-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
