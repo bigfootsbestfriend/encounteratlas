@@ -278,6 +278,7 @@
       sheet.innerHTML = `<form method="dialog" class="pp-sheet-in"><h2 id="pp-sheet-h">Save or share</h2><p class="pp-sheet-t"></p>
 <div class="pp-sh-save"><label for="pp-sh-email">Email it to myself</label>
 <div class="pp-sh-row"><input id="pp-sh-email" type="email" autocomplete="email" placeholder="you@example.com" enterkeyhint="send"><button type="button" class="btn pp-sh-mail">Send</button></div>
+<div class="pp-sh-ts"></div>
 <input class="pp-sh-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <small>We'll email you the link, and sign you up for our free weekly email (strange news, a creature of the week, new reports). Unsubscribe anytime.</small></div>
 <button type="button" class="btn pp-sh-share">Send to a friend</button>
@@ -296,10 +297,34 @@
       const email = input.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = 'Type your email address first.'; input.focus(); return; }
       if (!api) { mailto(); return; }
-      mail.disabled = true; msg.textContent = 'Sending...';
+      mail.disabled = true; msg.textContent = 'Checking...';
       try {
+        const tsSlot = $('.pp-sh-ts', sheet);
+        const token = await new Promise((resolve, reject) => {
+          const run = () => {
+            tsSlot.innerHTML = '';
+            window.turnstile.render(tsSlot, {
+              sitekey: '0x4AAAAAAFVllt3qoQHw1hRp', appearance: 'interaction-only', size: 'compact', theme: 'light',
+              callback: (t) => resolve(t),
+              'error-callback': () => reject(new Error('turnstile')),
+            });
+          };
+          if (window.turnstile) return run();
+          if (!document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]')) {
+            const sc = document.createElement('script');
+            sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; sc.async = true; sc.defer = true;
+            sc.onerror = () => reject(new Error('turnstile'));
+            document.head.appendChild(sc);
+          }
+          let tries = 0;
+          const iv = setInterval(() => {
+            if (window.turnstile) { clearInterval(iv); run(); }
+            else if (++tries > 100) { clearInterval(iv); reject(new Error('turnstile')); }
+          }, 100);
+        });
+        msg.textContent = 'Sending...';
         const r = await fetch(api + '/save-episode', { method: 'POST', headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ site: 'encounteratlas', email, a: e.a, website: $('.pp-sh-hp', sheet).value }) });
+          body: JSON.stringify({ site: 'encounteratlas', email, a: e.a, website: $('.pp-sh-hp', sheet).value, turnstile: token }) });
         const d = await r.json().catch(() => ({}));
         if (d.state === 'sent') {
           msg.textContent = 'Sent! Check your inbox. You\'re on the weekly email too.';
@@ -307,6 +332,7 @@
           try { localStorage.setItem('ea-nl-email', email); localStorage.setItem('nl-subbed', '1'); } catch (x) { /* storage blocked */ }
         } else if (d.state === 'slow') msg.textContent = "That's a lot of saves at once. Try again in a little while.";
         else if (d.state === 'invalid') msg.textContent = "That email address doesn't look right.";
+        else if (d.state === 'turnstile') msg.textContent = "The spam check didn't go through. Press Send again.";
         else { msg.textContent = "Couldn't send it, so we opened your email app instead."; mailto(); }
       } catch (x) { msg.textContent = "Couldn't send it, so we opened your email app instead."; mailto(); }
       mail.disabled = false;

@@ -3,15 +3,89 @@
 // Closing either keeps it away for 14 days; signing up hides both for good.
 (() => {
   const DAYS14 = 12096e5;
+  const TS_KEY = '0x4AAAAAAFVllt3qoQHw1hRp';
+  const LOADED = Date.now();
   const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
   if (/^#confirmed/.test(location.hash) && location.pathname.indexOf('/newsletter/') !== -1) store('ea-subbed', '1');
   const subbed = () => !!store('ea-subbed');
 
-  document.addEventListener('submit', (e) => {
+  let tsPromise = null;
+  const loadTurnstile = () => tsPromise || (tsPromise = new Promise((resolve, reject) => {
+    if (window.turnstile) return resolve(window.turnstile);
+    const wait = (n) => {
+      if (window.turnstile) return resolve(window.turnstile);
+      if (n > 100) return reject(new Error('turnstile'));
+      setTimeout(() => wait(n + 1), 100);
+    };
+    if (!document.querySelector('script[src*="challenges.cloudflare.com/turnstile"]')) {
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.async = true;
+      s.defer = true;
+      s.onerror = () => reject(new Error('turnstile'));
+      document.head.appendChild(s);
+    }
+    wait(0);
+  }));
+
+  const setHidden = (f, name, val) => {
+    let inp = f.querySelector(`input[name="${name}"]`);
+    if (!inp) { inp = document.createElement('input'); inp.type = 'hidden'; inp.name = name; f.appendChild(inp); }
+    inp.value = val;
+  };
+
+  document.addEventListener('focusin', (e) => {
+    if (e.target && e.target.closest && e.target.closest('form[data-nl]')) loadTurnstile().catch(() => {});
+  });
+
+  document.addEventListener('submit', async (e) => {
     const f = e.target.closest('form[data-nl]');
     if (!f) return;
-    store('ea-subbed', '1');
-    if (window.gtag) window.gtag('event', 'sign_up', { method: 'email', placement: f.closest('.hello') ? 'bar' : f.closest('.nl-slide') ? 'slide' : 'box' });
+    const existing = f.querySelector('input[name="cf-turnstile-response"]');
+    if (existing && existing.value) {
+      store('ea-subbed', '1');
+      if (window.gtag) window.gtag('event', 'sign_up', { method: 'email', placement: f.closest('.hello') ? 'bar' : f.closest('.nl-slide') ? 'slide' : 'box' });
+      return;
+    }
+    e.preventDefault();
+    if (f.dataset.tsBusy) return;
+    if (f.checkValidity && !f.checkValidity()) { f.reportValidity && f.reportValidity(); return; }
+    f.dataset.tsBusy = '1';
+    const btn = f.querySelector('button[type="submit"], button:not([type])');
+    const origText = btn ? btn.textContent : '';
+    if (btn) { btn.disabled = true; btn.textContent = 'Checking...'; }
+    let slot = f.querySelector('.nl-ts');
+    if (!slot) { slot = document.createElement('div'); slot.className = 'nl-ts'; f.appendChild(slot); }
+    slot.innerHTML = '';
+    const reset = (msg) => {
+      delete f.dataset.tsBusy;
+      if (btn) { btn.disabled = false; btn.textContent = origText; }
+      if (msg) {
+        let note = f.querySelector('.nl-ts-err');
+        if (!note) { note = document.createElement('p'); note.className = 'nl-ts-err'; note.style.cssText = 'font-size:13px;margin:6px 0 0;color:#b91c1c;width:100%'; f.appendChild(note); }
+        note.textContent = msg;
+      }
+    };
+    try {
+      const ts = await loadTurnstile();
+      ts.render(slot, {
+        sitekey: TS_KEY,
+        appearance: 'interaction-only',
+        size: 'compact',
+        theme: f.closest('.hello, .band-dark') ? 'dark' : 'light',
+        callback: (token) => {
+          setHidden(f, 'cf-turnstile-response', token);
+          setHidden(f, 't', String(Date.now() - LOADED));
+          store('ea-subbed', '1');
+          if (window.gtag) window.gtag('event', 'sign_up', { method: 'email', placement: f.closest('.hello') ? 'bar' : f.closest('.nl-slide') ? 'slide' : 'box' });
+          f.submit();
+        },
+        'error-callback': () => reset('Spam check failed. Please try again.'),
+        'expired-callback': () => reset('Spam check expired. Please try again.'),
+      });
+    } catch (err) {
+      reset('Spam check did not load. Please reload and try again.');
+    }
   });
 
   const hello = document.getElementById('hello');

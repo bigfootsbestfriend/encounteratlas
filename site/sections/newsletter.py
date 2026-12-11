@@ -12,6 +12,7 @@ STATES = {
     'confirming': 'Confirming your subscription…',
     'confirmed': "You're subscribed. The next weekly email lands on Thursday.",
     'expired': "That confirmation link has expired. Sign up again below and we'll send a new one.",
+    'spam': "The spam check didn't go through. Please try signing up again below.",
     'error': 'Something went wrong on our side. Please try again in a few minutes.',
 }
 MONTHS = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October',
