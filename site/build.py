@@ -162,13 +162,11 @@ ICON_ART = json.load(open(os.path.join(ROOT, 'data', 'icon_art.json'))) if os.pa
 
 
 def cat_tile_icon(cat):
-    """Crisp custom field-guide SVG badge for the 8 hero category tiles (/, /search/)."""
-    p = os.path.join(STATIC, 'icons', f'cat-{cat}.svg')
-    if not os.path.exists(p):
-        return tile_icon(cat)
-    svg = open(p, encoding='utf-8').read().strip()
-    svg = svg.replace('<svg ', '<svg class="cat-svg" aria-hidden="true" focusable="false" ', 1)
-    return f'<span class="cat-ico-wrap">{svg}</span>'
+    """Gemini-illustrated painted emblem WebP for the 8 hero category tiles (/, /search/)."""
+    wp = os.path.join(STATIC, 'icons', f'cat-{cat}.webp')
+    if os.path.exists(wp):
+        return f'<img class="cat-img" src="{url(f"/static/icons/cat-{cat}.webp")}" alt="" width="52" height="52" decoding="async">'
+    return tile_icon(cat)
 
 
 def tile_icon(name):
