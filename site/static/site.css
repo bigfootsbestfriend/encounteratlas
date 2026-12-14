@@ -1105,10 +1105,15 @@ body { overflow-x: clip; }
 .uh-sublinks a { color: var(--lichen); text-decoration: underline; text-underline-offset: 3px; }
 .uh-sublinks a:hover { color: var(--lantern-2); }
 
-/* Gemini-illustrated category tile emblem icons (/, /search/) */
+/* Gemini-illustrated category tile emblem icons (/, /search/) + site-wide painted badges */
 .cat-img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; display: block; flex: none;
   border: 1px solid rgba(242, 179, 61, .22); background: var(--spruce); transition: transform .18s ease, border-color .18s ease; }
 .tile:hover .cat-img { transform: translateY(-2px); border-color: var(--lantern); }
+.gem-ico { border-radius: 22%; object-fit: cover; display: inline-block; flex: none; background: var(--spruce); border: 1px solid rgba(242, 179, 61, .22); }
+.badge-gem { padding: 0 !important; overflow: hidden; border: 1.5px solid rgba(242, 179, 61, .35); background: var(--spruce); }
+.badge-gem img, .mini-gem img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
+.mini-gem { padding: 0 !important; overflow: hidden; border-radius: 50%; }
+.hh-ico .gem-ico { width: 100%; height: 100%; border-radius: 50%; border: 0; }
 @media (max-width: 999px) {
   .cat-img { width: 44px; height: 44px; border-radius: 9px; }
 }

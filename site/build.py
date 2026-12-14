@@ -183,7 +183,37 @@ def tile_icon(name):
     return tag.replace('" aria-hidden', f';--ms:{k * 100:.1f}%;--mx:{pos((x0 + x1) / 2):.1f}%;--my:{pos((y0 + y1) / 2):.1f}%" aria-hidden', 1)
 
 
+GEM_ICONS = {
+    'yeti': '/static/icons/cat-hominid.webp', 'hominid': '/static/icons/cat-hominid.webp', 'bigfoot': '/static/icons/cat-hominid.webp',
+    'dogman': '/static/icons/cat-canid.webp', 'canid': '/static/icons/cat-canid.webp',
+    'mothman': '/static/icons/cat-winged.webp', 'winged': '/static/icons/cat-winged.webp',
+    'lake': '/static/icons/cat-aquatic.webp', 'serpent': '/static/icons/cat-aquatic.webp', 'aquatic': '/static/icons/cat-aquatic.webp',
+    'entity': '/static/icons/cat-entity.webp', 'eyeshine': '/static/icons/cat-entity.webp',
+    'fairy': '/static/icons/cat-fae.webp', 'fae': '/static/icons/cat-fae.webp',
+    'saucer': '/static/icons/cat-ufo.webp', 'ufo': '/static/icons/cat-ufo.webp',
+    'military': '/static/icons/cat-military.webp',
+    'thunderbird': '/static/cards/thumb/thunderbird.webp',
+    'orbs': '/static/cards/thumb/ufo-orbs.webp',
+    'airship': '/static/cards/thumb/mystery-airships.webp',
+}
+
+
+def _gem_src(slug=None, cat=None):
+    """Best Gemini painted WebP for a creature or category: creature thumb first, then category icon."""
+    if slug:
+        p = f'/static/cards/thumb/{slug}.webp'
+        if os.path.exists(os.path.join(STATIC, 'cards', 'thumb', f'{slug}.webp')):
+            return url(p)
+    if cat:
+        p = f'/static/icons/cat-{cat}.webp'
+        if os.path.exists(os.path.join(STATIC, 'icons', f'cat-{cat}.webp')):
+            return url(p)
+    return ''
+
+
 def icon(name, cls='ico'):
+    if name in GEM_ICONS and os.path.exists(os.path.join(ROOT, 'site', GEM_ICONS[name].lstrip('/'))):
+        return f'<img class="{cls} gem-ico" src="{url(GEM_ICONS[name])}" alt="" loading="lazy" decoding="async">'
     if name in ICON_ART:  # creature names draw the poster silhouette as a mask, so it takes the surrounding colour
         src = url('/static/art/' + ICON_ART[name] + '.svg')
         return f'<span class="{cls} art-ico" style="--m:url({src})" aria-hidden="true"></span>'
@@ -210,7 +240,10 @@ def story_url(creature_slug, year):
 
 
 def crit_icon(c, cls='ico'):
-    """A creature's own poster silhouette as a colour-taking mask; falls back to its shared icon."""
+    """A creature's Gemini painted thumbnail (or category WebP); falls back to silhouette mask."""
+    g = _gem_src(c.get('slug'), c.get('cat'))
+    if g:
+        return f'<img class="{cls} gem-ico" src="{g}" alt="" loading="lazy" decoding="async">'
     if c.get('art'):
         src = url('/static/' + c['art'] + '.svg')
         return f'<span class="{cls} art-ico" style="--m:url({src})" aria-hidden="true"></span>'
@@ -715,6 +748,11 @@ def seen_question(c):
 
 
 def badge(c, size='md'):
+    g = _gem_src(c.get('slug'), c.get('cat'))
+    if g:
+        px = 168 if size == 'xl' else 64
+        return (f'<span class="badge badge-{size} badge-gem cat-{c["cat"]}"><img src="{g}" alt="" '
+                f'width="{px}" height="{px}" loading="lazy" decoding="async"></span>')
     if c.get('art'):
         px = 168 if size == 'xl' else 64
         return (f'<span class="badge badge-{size} art cat-{c["cat"]}"><img src="{url("/static/" + c["art"] + ".svg")}" alt="" '
@@ -723,7 +761,10 @@ def badge(c, size='md'):
 
 
 def mini(c):
-    """Small creature mark for chips: the silhouette if we have one, else the old icon."""
+    """Small creature mark for chips: Gemini painted WebP when available."""
+    g = _gem_src(c.get('slug'), c.get('cat'))
+    if g:
+        return f'<span class="mini mini-gem cat-{c["cat"]}"><img src="{g}" alt="" width="26" height="26" loading="lazy" decoding="async"></span>'
     if c.get('art'):
         return f'<span class="mini art cat-{c["cat"]}"><img src="{url("/static/" + c["art"] + ".svg")}" alt="" width="26" height="26" loading="lazy"></span>'
     return icon(c['icon'])
