@@ -236,12 +236,7 @@ def build(ctx):
     <p class="crumb"><a href="{U('/')}">Home</a> / Near me</p>
     <p class="nm-hello" id="nm-hello" hidden></p>
     <h1>UFO and cryptid sightings near me</h1>
-    <p class="lede">See what people have reported around you: Bigfoot, Dogman, lake monsters, strange lights and UFOs. Use your location or pick a
-    town anywhere in the world. You'll get reader reports from the last few weeks, plus {total:,} official UFO files and survey sightings from the archives.</p>
-    {glance}
-    <nav class="nm-hub" aria-label="More in the app"><ul>{hub}</ul></nav>
-    {listen}
-    <p class="nm-play">{ctx.play_badge('near-me', 62)}<span>Get alerts for sightings near you in the Android app.</span></p>
+    <p class="lede">Use your location or pick a town anywhere in the world to see recent reader reports plus {total:,} official UFO files and survey sightings nearby.</p>
     <p class="nm-install" id="nm-install" hidden><button type="button" class="btn btn-ghost" id="nm-install-btn">Install the app</button>
       <span>Opens straight to this page, full screen, and works with a weak signal.</span></p>
     <p class="nm-install nm-ios" id="nm-ios" hidden>On iPhone: tap Share, then <b>Add to Home Screen</b> to keep this as an app.</p>
@@ -286,6 +281,14 @@ def build(ctx):
     <p class="nm-legend"><span class="lg lg-rep">Reader reports</span><span class="lg lg-bb">Air Force files</span><span class="lg lg-ring">Area only (faded ring)</span><span class="lg lg-faa">FAA pilot reports</span><span class="lg lg-pur">Pentagon files</span><span class="lg lg-ca">Canadian UFO Survey</span><span class="lg lg-gr">Greek close encounters</span><span class="lg lg-hi">Old newspaper stories</span></p>
   </div>
   <div class="wrap"><div class="nm-results" id="nm-results" aria-live="polite"></div></div>
+</section>
+<section class="band band-dark" data-area="near-me-extras">
+  <div class="wrap">
+    {glance}
+    <nav class="nm-hub" aria-label="More in the app"><ul>{hub}</ul></nav>
+    {listen}
+    <p class="nm-play">{ctx.play_badge('near-me', 62)}<span>Get alerts for sightings near you in the Android app.</span></p>
+  </div>
 </section>
 <section class="band band-mist" data-area="latest">
   <div class="wrap">

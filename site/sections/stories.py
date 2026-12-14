@@ -130,15 +130,15 @@ def build(ctx):
     # Once there are FILTERS_AT stories, a second row adds setting, place and sort. ?c=, ?s=, ?w= and ?o= preselect them.
     order = sorted(stories, key=lambda x: -x['year'])
     counts = sorted(by_c.items(), key=lambda kv: (-len(kv[1]), ctx.by_slug[kv[0]]['name']))
-    chips = ''.join(f'<button type="button" class="chip" data-c="{k}">{e(ctx.by_slug[k]["name"])} <span>{len(v)}</span></button>'
-                    for k, v in counts)
+    c_opts = f'<option value="">All creatures ({len(stories)})</option>' + ''.join(
+        f'<option value="{k}">{e(ctx.by_slug[k]["name"])} ({len(v)})</option>' for k, v in counts)
     cards = ''.join(f'<div data-c="{x["creature"]}" data-s="{x.get("setting", "")}" data-w="{e(x.get("country", ""))}|{e(x.get("region", ""))}" '
                     f'data-y="{x["year"]}" data-m="{sum(len(p.split()) for p in x["body"])}">{card(ctx, x)}</div>' for x in order)
     more = ''
     if len(stories) >= FILTERS_AT:
         n_set = {k: sum(1 for x in stories if x.get('setting') == k) for k in SETTINGS}
-        set_chips = ''.join(f'<button type="button" class="chip" data-s="{k}">{v} <span>{n_set[k]}</span></button>'
-                            for k, v in SETTINGS.items() if n_set[k])
+        s_opts = f'<option value="">Anywhere ({len(stories)})</option>' + ''.join(
+            f'<option value="{k}">{v} ({n_set[k]})</option>' for k, v in SETTINGS.items() if n_set[k])
         by_country = {}
         for x in stories:
             if x.get('country'):
@@ -150,18 +150,26 @@ def build(ctx):
             opts += f'<option value="{e(co)}|">{e(co)} ({tot})</option>'
             if len(regs) > 1:
                 opts += ''.join(f'<option value="{e(co)}|{e(r)}">&nbsp;&nbsp;{e(r)} ({n})</option>' for r, n in sorted(regs.items()) if r)
-        more = f'''
-  <div class="ws-filters">
-    <div class="chips ws-set" role="group" aria-label="Filter by setting"><button type="button" class="chip on" data-s="">Anywhere <span>{len(stories)}</span></button>{set_chips}</div>
-    <label class="ws-sel">Where <select data-w>{opts}</select></label>
-    <label class="ws-sel">Sort <select data-o><option value="new">Newest encounter</option><option value="old">Oldest encounter</option><option value="long">Longest read</option><option value="short">Shortest read</option></select></label>
-  </div>'''
+        more = (f'<label class="ws-sel"><span>Setting</span><select data-s>{s_opts}</select></label>'
+                f'<label class="ws-sel"><span>Place</span><select data-w>{opts}</select></label>'
+                f'<label class="ws-sel"><span>Sort</span><select data-o><option value="new">Newest encounter</option>'
+                f'<option value="old">Oldest encounter</option><option value="long">Longest read</option>'
+                f'<option value="short">Shortest read</option></select></label>')
     body = f'''
-<section class="band band-dark"><div class="wrap">
-  <h1>Witness stories</h1>
-  <p class="lede">{len(stories)} first-hand accounts people have shared publicly, retold in full: what they saw, where, and what happened next. Each one credits the person who told it and links the original. Prefer audio? Stream 250 paranormal, cryptid and UFO podcasts free on <a href="https://hauntedairwaves.com/">Haunted Airwaves</a>.</p>
-  <p><a class="btn btn-ghost" href="{u('/stories/campfire/')}">Campfire mode: read them out loud in the dark</a></p>
-  <div class="chips ws-chips" role="group" aria-label="Filter by creature"><button type="button" class="chip on" data-c="">All <span>{len(stories)}</span></button>{chips}</div>{more}
+<section class="band band-dark ws-hub-hero"><div class="wrap">
+  <div class="ws-hero-top">
+    <div>
+      <h1>Witness stories</h1>
+      <p class="lede">{len(stories)} first-hand accounts people have shared publicly, retold in full. Prefer audio? Stream 250 podcasts free on <a href="https://hauntedairwaves.com/">Haunted Airwaves</a>.</p>
+    </div>
+    <div class="ws-hero-actions">
+      <a class="btn" href="{u('/report/')}"><span class="rb-dot" aria-hidden="true"></span>Submit your encounter</a>
+      <a class="btn btn-ghost" href="{u('/stories/campfire/')}">Campfire mode</a>
+    </div>
+  </div>
+  <div class="ws-filters" role="search" aria-label="Filter witness stories">
+    <label class="ws-sel"><span>Creature</span><select data-c>{c_opts}</select></label>{more}
+  </div>
 </div></section>
 <div class="band band-mist"><div class="wrap">
   <p class="ws-count" data-count hidden></p>

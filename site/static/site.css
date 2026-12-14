@@ -975,3 +975,124 @@ select { max-width: 100%; }
 .wn-band .wn-note { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 @media (max-width: 900px) { .wn-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .wn-grid, .wn-all { grid-template-columns: 1fr; } .wn-band .wn-card:nth-child(n+3) { display: none; } }
+
+/* ---- 2026-12 UX & visual polish pass ---- */
+/* Structured 4-column footer */
+.foot-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2rem; align-items: start; }
+.foot-brand-col .foot-tag { margin: .5rem 0 .85rem; font-size: .92rem; color: var(--muted-d); max-width: 34ch; line-height: 1.5; }
+.foot-col h3 { font: 700 .78rem var(--body); text-transform: uppercase; letter-spacing: .08em; color: #F3F1E4; margin: 0 0 .7rem; }
+.foot-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+.foot-col li { font-size: .92rem; color: var(--muted-d); }
+.foot-col a { color: var(--lichen); text-decoration: none; }
+.foot-col a:hover { color: var(--lantern-2); text-decoration: underline; }
+.foot-legal { margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--spruce-3); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; }
+.foot-legal p { margin: 0; font-size: .82rem; color: var(--muted-d); max-width: 68ch; }
+@media (max-width: 820px) { .foot-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; } .foot-brand-col { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .foot-grid { grid-template-columns: 1fr; } }
+
+/* Homepage hero right-hand Report & Map card */
+.home-mob-cta { display: none; margin: .85rem 0 0; }
+.home-mob-cta .btn { margin-right: .45rem; }
+.home-report-card { background: var(--spruce-2); border: 1px solid var(--spruce-3); border-radius: 14px; padding: 1.15rem 1.25rem; display: flex; flex-direction: column; gap: .8rem; }
+.hrc-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.hrc-top strong { color: #F3F1E4; font-size: 1rem; }
+.hrc-live { font-size: .78rem; font-weight: 700; color: var(--lantern); }
+.hrc-live::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--lantern); margin-right: .35rem; vertical-align: middle; }
+.hrc-viz { height: 110px; border-radius: 10px; border: 1px solid var(--spruce-3); padding: .65rem .75rem; display: flex; align-items: flex-end;
+  background: radial-gradient(circle at 26% 42%, rgba(242,179,61,.95) 0 4px, rgba(242,179,61,.25) 4px 12px, transparent 13px),
+    radial-gradient(circle at 52% 35%, rgba(79,179,169,.95) 0 4px, rgba(79,179,169,.22) 4px 11px, transparent 12px),
+    radial-gradient(circle at 72% 55%, rgba(142,140,240,.95) 0 4px, rgba(142,140,240,.22) 4px 12px, transparent 13px),
+    radial-gradient(circle at 38% 68%, rgba(208,99,63,.95) 0 4px, rgba(208,99,63,.22) 4px 10px, transparent 11px),
+    linear-gradient(135deg, #0E1D17 0%, #173327 100%); }
+.hrc-viz span { background: rgba(14,29,23,.88); border: 1px solid var(--spruce-3); color: #F3F1E4; font: 600 .8rem var(--body); padding: .22rem .65rem; border-radius: 999px; }
+.hrc-actions { display: flex; gap: .5rem; }
+.hrc-actions .btn:first-child { flex: 1; justify-content: center; }
+.hrc-trust { margin: 0; font-size: .8rem; color: var(--muted-d); text-align: center; }
+@media (max-width: 860px) {
+  .home-report-card { display: none; }
+  .home-mob-cta { display: flex; flex-wrap: wrap; gap: .5rem; }
+}
+
+/* Section header row + 4x2 Meet the locals grid (2/4/6 rule) */
+.sec-head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
+.sec-head-row h2 { margin-top: 0; margin-bottom: .2rem; }
+.sec-head-row p { margin: 0; }
+.home-crits { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 960px) { .home-crits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .home-crits { grid-template-columns: 1fr; } }
+
+/* Reader submission push band */
+.rep-push { margin-top: 2.2rem; background: var(--spruce); border: 1px solid var(--spruce-3); border-radius: 16px; padding: clamp(1.3rem, 3vw, 1.9rem);
+  display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.6rem; align-items: center; color: var(--lichen); }
+.rep-push h2 { color: #F3F1E4; margin: .35rem 0 .45rem; font-size: clamp(1.45rem, 3vw, 1.85rem); }
+.rep-push p { margin: 0 0 .75rem; font-size: .96rem; }
+.rep-perks { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; font-size: .88rem; color: var(--lichen); }
+.rep-perks li::before { content: "✓ "; color: var(--lantern); font-weight: 700; }
+.rep-push-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 !important; }
+.rep-push-notes { display: grid; gap: .75rem; }
+.rep-note { background: var(--spruce-2); border: 1px solid var(--spruce-3); border-radius: 12px; padding: .85rem 1rem; }
+.rep-note strong { display: block; color: #F3F1E4; font-size: .95rem; margin-bottom: .2rem; }
+.rep-note span { display: block; font-size: .86rem; color: var(--muted-d); line-height: 1.45; }
+@media (max-width: 820px) { .rep-push { grid-template-columns: 1fr; } }
+
+/* Horizontal newsletter card on homepage (no wasted grey side margins) */
+.home-nl-wrap { margin-top: 1.8rem; }
+.home-nl-wrap .signup { max-width: none; margin: 0; }
+@media (min-width: 860px) {
+  .home-nl-wrap .signup { display: grid; grid-template-columns: 1fr 1.25fr; gap: 0; overflow: hidden; padding: 0; align-items: stretch; }
+  .home-nl-wrap .su-banner { grid-column: auto; aspect-ratio: auto; height: 100%; min-height: 220px; margin: 0 !important; border-radius: 0; max-height: none; }
+  .home-nl-wrap .su-banner::after { display: none; }
+  .home-nl-wrap .su-banner img { height: 100%; width: 100%; object-fit: cover; display: block; }
+  .home-nl-wrap .su-main { padding: 1.6rem 1.9rem; display: flex; flex-direction: column; justify-content: center; }
+  .home-nl-wrap .su-list { display: none; }
+}
+
+/* 2-column archive cards with clean editorial rows (no raw bullets) */
+.arch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.arch-box { background: #fff; border: 1px solid var(--mist-2); border-radius: 14px; padding: 1.3rem 1.45rem; }
+.arch-box h3 { margin: 0 0 .2rem; font-size: 1.25rem; color: var(--ink); }
+.arch-sub { margin: 0 0 .85rem; font-size: .88rem; color: var(--muted-l); }
+.arch-list { border-left: 0; margin: 0; }
+.arch-list li { display: grid; grid-template-columns: 5.5rem 1fr; gap: .75rem; align-items: baseline; padding: .55rem 0; border-top: 1px solid #E6EDE8; }
+.arch-list li::before { display: none; }
+.arch-list .yr { font: 700 .76rem var(--body); color: var(--spruce); background: var(--mist); padding: .22rem .5rem; border-radius: 6px; text-align: center; }
+.arch-list a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.arch-list a:hover { color: var(--spruce); text-decoration: underline; }
+.arch-more { margin: .9rem 0 0; font-size: .9rem; font-weight: 700; }
+.arch-more a { color: var(--spruce); }
+@media (max-width: 820px) { .arch-grid { grid-template-columns: 1fr; } }
+
+/* Bottom dark band: compact Today's Listen + slim Android app strip */
+.home-bottom-band { padding: 2.2rem 0; }
+.pfc { background: var(--spruce-2); border: 1px solid var(--spruce-3); border-radius: 16px; padding: 1.1rem 1.35rem;
+  display: grid; grid-template-columns: 84px 1fr auto; gap: 1.1rem; align-items: center; margin-bottom: 1rem; }
+.pfc-art { width: 84px; height: 84px; border-radius: 10px; object-fit: cover; display: block; }
+.pfc-kick { margin: 0 0 .2rem; font: 700 .76rem var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--lantern); }
+.pfc h2 { margin: 0 0 .25rem; font-size: 1.25rem; color: #F3F1E4; }
+.pfc-note { margin: 0; font-size: .86rem; color: var(--muted-d); }
+.pfc-actions { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; }
+.pfc-play svg { width: 16px; height: 16px; margin-right: .3rem; vertical-align: -2px; }
+.home-app-strip { background: var(--spruce-2); border: 1px solid var(--spruce-3); border-radius: 16px; padding: 1.1rem 1.35rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; flex-wrap: wrap; }
+.has-left { display: flex; align-items: center; gap: 1.1rem; max-width: 680px; }
+.has-cards { width: 128px; height: auto; flex: none; }
+.has-kick { margin: 0 0 .15rem; font: 700 .76rem var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--lantern); }
+.home-app-strip h2 { margin: 0 0 .2rem; font-size: 1.25rem; color: #F3F1E4; }
+.home-app-strip p { margin: 0; font-size: .9rem; color: var(--lichen); }
+@media (max-width: 780px) {
+  .pfc { grid-template-columns: 64px 1fr; }
+  .pfc-art { width: 64px; height: 64px; }
+  .pfc-actions { grid-column: 1 / -1; }
+  .has-cards { width: 96px; }
+}
+
+/* Creature sidebar quick report CTA */
+.side-report { background: var(--spruce); color: var(--lichen); border-radius: var(--r-md); padding: 1rem 1.15rem; margin-top: 1rem; }
+.side-report strong { display: block; color: #F3F1E4; font-size: .98rem; margin-bottom: .25rem; }
+.side-report p { margin: 0 0 .7rem; font-size: .88rem; line-height: 1.45; }
+.side-report .btn { width: 100%; justify-content: center; }
+
+/* UFO hub plain text sub-nav links (distinct from filter pills below) */
+.uh-sublinks { margin: .8rem 0 0; font-size: .92rem; color: var(--muted-d); display: flex; flex-wrap: wrap; gap: .35rem .85rem; }
+.uh-sublinks a { color: var(--lichen); text-decoration: underline; text-underline-offset: 3px; }
+.uh-sublinks a:hover { color: var(--lantern-2); }

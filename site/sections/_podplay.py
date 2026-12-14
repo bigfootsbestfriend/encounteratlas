@@ -184,3 +184,34 @@ def todays_listen(ctx, where='home'):
     <p class="pf-note">Plays right here, streamed from each show's own feed so the show gets the listen.</p>
   </div>
 </section>'''
+
+
+def todays_listen_compact(ctx, where='home'):
+    """Compact single-row 'Today's listen' strip for the homepage: playable right in place via podplayer.js."""
+    E, U = ctx.esc, ctx.url
+    lst = picks(ctx)
+    if not lst:
+        return ''
+    k = datetime.date.today().toordinal() % len(lst)
+    fe, fs = lst[k]
+    mins = f' · {fe["m"]} min' if fe.get('m') else ''
+    title = E(fe['t'].replace(' \u2014 ', ', ').replace(' \u2013 ', ', ').replace('\u2014', ', ').replace('\u2013', '-'))
+    a = art_thumb(ctx, fs)
+    if a:
+        img = f'<img class="pfc-art" src="{a}" alt="" width="88" height="88" loading="lazy" decoding="async">'
+    else:
+        cover = re.sub(r'/\d+x\d+bb\.', '/160x160bb.', fe.get('art', ''))
+        img = f'<img class="pfc-art" src="{html.escape(cover)}" alt="" width="88" height="88" loading="lazy" decoding="async">' if cover else ''
+    hid = f'pfc-h-{where}'
+    return f'''<section class="pfc" data-pp-list aria-labelledby="{hid}">
+  {img}
+  <div class="pfc-body">
+    <p class="pfc-kick">Today's listen · {E(fe["s"])}{mins}</p>
+    <h2 id="{hid}">{title}</h2>
+    <p class="pfc-note">Plays right here from the show's own feed. 250 cryptid and UFO podcasts indexed.</p>
+  </div>
+  <div class="pfc-actions">
+    {play_button(fe, "btn pp-btn pfc-play", "Play episode")}
+    <a class="btn btn-ghost" href="{U("/podcasts/")}">All podcasts</a>
+  </div>
+</section>'''

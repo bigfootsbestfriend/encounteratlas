@@ -311,15 +311,13 @@ def write(path, text):
 
 EA_API = os.environ.get('EA_API', '').rstrip('/')  # report Worker; empty until it's deployed
 MAP_API = f' data-api="{EA_API}"' if EA_API else ''
-UFO_MENU = [('/ufo/', 'UFO sightings'), ('/ufo/cases/', 'Famous cases worldwide'), ('/ufo/canada/', 'Canada sightings map'), ('/ufo/greece/', 'Greece close encounters'), ('/ufo/blue-book/', 'Air Force Blue Book files'),
-            ('/ufo/releases/', 'Official releases'), ('/ufo/hearings/', 'Hearings and testimony'), ('/ufo/programs/', 'Government programmes'), ('/ufo/countries/', 'UFO files by country'), ('/military/', 'Military encounters')]
+UFO_MENU = [('/ufo/', 'UFO sightings'), ('/ufo/cases/', 'Famous cases worldwide'), ('/ufo/blue-book/', 'Air Force Blue Book files'), ('/ufo/canada/', 'Canada sightings map'),
+            ('/ufo/releases/', 'Official releases'), ('/military/', 'Military encounters')]
 STORY_MENU = ([('/reports/', 'Reader reports')] if EA_API else []) + [('/stories/', 'Witness stories'), ('/stories/campfire/', 'Campfire stories'), ('/encounters/', 'Close encounters'), ('/report/', 'Report an encounter')]
-EXPLORE_MENU = [('/near-me/', 'Sightings near me'), ('/road-trip/', 'Road trip planner'), ('/cards/', 'Collector cards'), ('/tools/skywatch/', "Tonight's skywatch"), ('/journal/', 'Field journal'), ('/mystery-of-the-day/', 'Mystery of the day'), ('/mysteries/', 'Mysteries'), ('/history/', 'Old newspaper stories'), ('/on-this-day/', 'On this day'), ('/compare/', 'Creature comparisons'),
-                ('/us/', 'By state or province'), ('/places/', 'Places to visit'), ('/haunted-places/', 'Haunted places')]
-RES_MENU = [('/guides/', 'Field guides'), ('/gear/', 'Field gear'), ('/printables/', 'Printables'), ('/costumes/', 'Costume guides'), ('/gifts/', 'Gift guides'), ('/books/', 'Books'), ('/tools/', 'Tools'), ('/podcasts/', 'Podcasts'), ('/newsletter/', 'Weekly email')]
-# Six top-level items (Mike, 2026-10-18: the eight-item menu wrapped into three rows on phones). Under 960px the
-# same groups open from one Menu button instead (mobile_menu()).
-NAV = [('/map/', 'Map'), ('/creatures/', 'Creatures'), ('UFOs', UFO_MENU), ('Stories', STORY_MENU), ('Explore', EXPLORE_MENU), ('More', RES_MENU)]
+TOOLS_MENU = [('/near-me/', 'Sightings near me'), ('/road-trip/', 'Road trip planner'), ('/cards/', 'Collector cards'), ('/tools/skywatch/', "Tonight's skywatch"),
+              ('/journal/', 'Field journal'), ('/mystery-of-the-day/', 'Mystery of the day'), ('/guides/', 'Field guides'), ('/tools/', 'All tools')]
+# Six top-level items (clean desktop nav; mobile collapses into one Menu drawer).
+NAV = [('/map/', 'Map'), ('/creatures/', 'Creatures'), ('UFOs', UFO_MENU), ('Stories', STORY_MENU), ('/podcasts/', 'Podcasts'), ('Tools', TOOLS_MENU)]
 
 
 PLAY_APP = 'https://play.google.com/store/apps/details?id=com.encounteratlas.app'
@@ -482,7 +480,8 @@ RANDOM_KINDS = [('/creatures/', 'creature'), ('/ufo/cases/', 'ufo'), ('/encounte
 RANDOM_SKIP = {'/stories/campfire/'}
 RANDOM = {}
 NO_DICE = ('/map/', '/near-me/', '/report/')  # full-screen maps and the report form: nothing floating over them
-NO_SHARE = ('/', '/search/', '/report/', '/map/', '/near-me/', '/contact/', '/privacy/', '/newsletter/', '/advertise/', '/reports/', '/404.html')
+NO_SHARE = ('/', '/search/', '/report/', '/map/', '/near-me/', '/contact/', '/privacy/', '/newsletter/', '/advertise/', '/reports/', '/404.html',
+            '/creatures/', '/stories/', '/ufo/', '/podcasts/', '/places/', '/mysteries/', '/guides/', '/history/')
 READ_BAR = ('/stories/', '/creatures/', '/mysteries/', '/ufo/cases/', '/encounters/', '/history/', '/guides/')
 
 
@@ -586,13 +585,53 @@ def page(path, title, body, desc='', body_class='', head_extra='', canonical=Tru
 </main>
 <footer class="foot">
   <div class="foot-in">
-    <p class="foot-brand"><img class="mark" src="{url('/static/logo-mark.svg')}" alt="" width="42" height="42">Encounter Atlas</p>
-    <p>Sightings, creatures and official files, mapped. Reports are what witnesses say they saw. We don't claim they're real, and we don't claim they're not.</p>
-    <p class="foot-links"><a href="{url('/about/')}">About and sources</a><a href="{url('/creatures/')}">Creature index</a><a href="{url('/compare/')}">Comparisons</a><a href="{url('/ufo/')}">UFO sightings</a><a href="{url('/encounters/')}">Close encounters</a><a href="{url('/stories/')}">Witness stories</a><a href="{url('/mysteries/')}">Mysteries</a><a href="{url('/on-this-day/')}">On this day</a><a href="{url('/report/')}">Report an encounter</a><a href="{url('/gear/')}">Gear</a><a href="{url('/contact/')}">Contact us</a><a href="{url('/newsletter/')}">Weekly email</a><a href="{url('/feed.xml')}">RSS feed</a><a href="{url('/datasets/')}">Open data</a><a href="{url('/teachers/')}">For teachers</a><a href="{url('/advertise/')}">Advertise with us</a><a href="{HA_SITE}?utm_source=encounteratlas&amp;utm_medium=footer">Haunted Airwaves podcast app</a><a href="{url('/privacy/')}">Privacy policy</a></p>
-    {social_row('social foot-social')}
-    <p class="foot-app">{play_badge('footer')}<span>The Encounter Atlas app for Android: sightings near you, alerts and the podcast player.</span></p>
-    <p class="small">As an Amazon Associate we earn from qualifying purchases. <a href="{url('/privacy/')}#affiliate">About our affiliate links</a>.</p>
-    <p class="small">Air Force case files: US National Archives, Record Group 341. Canadian sightings: the Canadian UFO Survey, Ufology Research. Place data: GeoNames (CC BY 4.0). Map: OpenFreeMap, OpenMapTiles, OpenStreetMap contributors.</p>
+    <div class="foot-grid">
+      <div class="foot-brand-col">
+        <p class="foot-brand"><img class="mark" src="{url('/static/logo-mark.svg')}" alt="" width="42" height="42">Encounter Atlas</p>
+        <p class="foot-tag">Sightings, creatures and official files, mapped. Reports are what witnesses say they saw. We don't claim they're real, and we don't claim they're not.</p>
+        {social_row('social foot-social')}
+        <p class="foot-app">{play_badge('footer', 44)}</p>
+      </div>
+      <div class="foot-col">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="{url('/map/')}">Encounter map</a></li>
+          <li><a href="{url('/creatures/')}">Creature index</a></li>
+          <li><a href="{url('/near-me/')}">Sightings near me</a></li>
+          <li><a href="{url('/stories/')}">Witness stories</a></li>
+          <li><a href="{url('/podcasts/')}">Podcasts</a></li>
+          <li><a href="{url('/places/')}">Places to visit</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Archives</h3>
+        <ul>
+          <li><a href="{url('/ufo/')}">UFO sightings</a></li>
+          <li><a href="{url('/ufo/blue-book/')}">Air Force Blue Book</a></li>
+          <li><a href="{url('/ufo/canada/')}">Canadian UFO Survey</a></li>
+          <li><a href="{url('/military/')}">Military encounters</a></li>
+          <li><a href="{url('/history/')}">Old newspaper stories</a></li>
+          <li><a href="{url('/mysteries/')}">Mysteries &amp; on this day</a></li>
+          <li><a href="{url('/datasets/')}">Open data</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>More</h3>
+        <ul>
+          <li><a href="{url('/report/')}">Report an encounter</a></li>
+          <li><a href="{url('/guides/')}">Field guides</a> &amp; <a href="{url('/gear/')}">gear</a></li>
+          <li><a href="{url('/compare/')}">Comparisons</a> &amp; <a href="{url('/printables/')}">printables</a></li>
+          <li><a href="{url('/teachers/')}">For teachers</a> &amp; <a href="{url('/advertise/')}">advertise</a></li>
+          <li><a href="{url('/newsletter/')}">Weekly email</a> &amp; <a href="{url('/feed.xml')}">RSS</a></li>
+          <li><a href="{HA_SITE}?utm_source=encounteratlas&amp;utm_medium=footer">Haunted Airwaves app</a></li>
+          <li><a href="{url('/about/')}">About</a> · <a href="{url('/contact/')}">Contact</a> · <a href="{url('/privacy/')}">Privacy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <p class="small">Air Force case files: US National Archives, Record Group 341. Canadian sightings: the Canadian UFO Survey, Ufology Research. Place data: GeoNames (CC BY 4.0). Map: OpenFreeMap, OpenMapTiles, OpenStreetMap contributors.</p>
+      <p class="small">As an Amazon Associate we earn from qualifying purchases. <a href="{url('/privacy/')}#affiliate">About our affiliate links</a>.</p>
+    </div>
   </div>
 </footer>
 <script src="{url('/static/amz.js')}" defer></script>
@@ -1319,6 +1358,9 @@ def build_creatures(creatures, by_slug):
         jump = '<nav class="jump" aria-label="On this page">' + ''.join(f'<a href="{h}">{t}</a>' for h, t in filter(None, jumps)) + '</nav>'
         nws = len(WITNESS.get(c['slug'], []))
         reads = (f'<a href="{url("/stories/?c=" + c["slug"])}">{"Read " + str(nws) + " witness " + ("story" if nws == 1 else "stories") if nws else "Read witness stories"}</a>')
+        if c['slug'] in CMP_LINK:
+            cu, other = CMP_LINK[c['slug']]
+            reads += f'<a class="crit-cmp-link" href="{cu}">Compare vs {esc(other)}</a>'
         if EA_API:
             # Filled in by creature.js once this creature has approved reader reports.
             reads += f'<a href="{url("/reports/?creature=" + c["slug"])}" data-rr-link hidden>Reader reports</a>'
@@ -1344,7 +1386,6 @@ def build_creatures(creatures, by_slug):
 <div class="jump-bar"><div class="wrap">{jump}</div></div>
 <div class="band band-mist"><div class="wrap creature-body">
   <article class="prose">
-    {field_specs(c, first_label, len(c['famous']), nws)}
     {f'<p class="quick-answer"><strong>In short:</strong> {md_links(c["quick"])}</p>' if c.get('quick') else ''}
     <section class="blk blk-intro">
       {'<h2>The story</h2>' if kind(c) == 'single' else '<p class="blk-kick">The basics</p>'}
@@ -1371,6 +1412,11 @@ def build_creatures(creatures, by_slug):
     <div class="facts" id="facts">
       <dl>{facts}</dl>
       {f'<p class="more"><a href="{wiki}" rel="noopener">Read more on Wikipedia</a></p>' if wiki else ''}
+    </div>
+    <div class="side-report">
+      <strong>{esc(seen_question(c))}</strong>
+      <p>Add your sighting to the map. Takes 2 minutes, anonymous option, exact spot kept private.</p>
+      <a class="btn btn-sm" href="{url('/report/?creature=' + c['slug'])}">Report an encounter</a>
     </div>
     {size_wall(c)}
     {extras(c)}
@@ -1848,18 +1894,19 @@ def build_home(creatures, n_points, bluebook, military):
                ('/guides/', 'expedition', 'Field guides'), ('/podcasts/', 'recorder', 'Podcasts')]
     explore_html = ''.join(f'<a class="tile" href="{url(u)}">{icon(i)}<span>{esc(t)}</span></a>' for u, i, t in explore
                            if os.path.exists(os.path.join(STATIC, 'icons', i + '.svg')))
-    featured = [c for c in creatures if c['slug'] in ('bigfoot', 'dogman', 'mothman', 'loch-ness-monster', 'chupacabra',
-                                                       'ufo-tic-tac', 'jersey-devil', 'flatwoods-monster', 'fairies')]
+    featured_order = ('bigfoot', 'dogman', 'chupacabra', 'mothman', 'jersey-devil', 'loch-ness-monster', 'flatwoods-monster', 'ufo-tic-tac')
+    by_s = {c['slug']: c for c in creatures}
+    featured = [by_s[s] for s in featured_order if s in by_s]
     cards = ''.join(creature_card(c) for c in featured)
     tiles = ''.join(f'<a class="tile cat-{cat}" href="{url("/creatures/?cat=" + cat)}">{tile_icon(ic)}<span>{esc(label)}</span></a>'
                     for cat, ic, label in TILES)
     tiles += f'<a class="tile tile-mil" href="{url("/military/")}">{tile_icon("military")}<span>Military encounters</span></a>'
     build_search_index(creatures, bluebook, military)
-    # "Today's listen" podcast feature (site/sections/_podplay.py), right under the hero
+    # Compact "Today's listen" podcast strip (site/sections/_podplay.py) for the bottom dark band
     sys.path.insert(0, os.path.join(ROOT, 'site', 'sections'))
     import types, _podplay
-    pctx = types.SimpleNamespace(ROOT=ROOT, url=url, esc=esc, by_slug={c['slug']: c for c in creatures})
-    listen = _podplay.todays_listen(pctx, 'home')
+    pctx = types.SimpleNamespace(ROOT=ROOT, url=url, esc=esc, by_slug=by_s)
+    listen = _podplay.todays_listen_compact(pctx, 'home')
     # "New on Encounter Atlas": newest data/whats_new.json entries (add one with every content push), plus a full /new/ page.
     wn = json.load(open(os.path.join(ROOT, 'data', 'whats_new.json'), encoding='utf-8'))
     WN_ICON = [('/ufo/', 'ufo-globe'), ('/creatures/', 'footprint'), ('/podcasts/', 'recorder'), ('/places/', 'museum'), ('/haunted', 'ghost'),
@@ -1886,19 +1933,21 @@ def build_home(creatures, n_points, bluebook, military):
       <input id="home-q" type="search" placeholder="Search: Sasquatch, Ohio, Roswell..." autocomplete="off">
       <ul class="search-results" hidden></ul>
     </div>
-    <p class="home-where">Or browse where you live: <a href="{url('/us/')}">US states</a> · <a href="{url('/canada/')}">Canada</a> · <a href="{url('/on-this-day/')}" data-otd-today>What happened on this day</a> · <button type="button" class="ea-near-btn" data-ea-near style="background:none;border:0;padding:0;color:var(--lantern);font:inherit;text-decoration:underline;cursor:pointer">Sightings near me</button></p>
-    <p class="home-where" data-ea-near-out hidden style="margin-top:.45rem"></p>
-    <script>(()=>{{const b=document.querySelector('[data-ea-near]'),o=document.querySelector('[data-ea-near-out]');if(!b||!o)return;const r=Math.PI/180,mi=(a,b,c,d)=>3958.8*2*Math.asin(Math.sqrt(Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2));b.addEventListener('click',()=>{{if(!navigator.geolocation){{o.textContent='Location unavailable in this browser. Try the map instead.';o.hidden=false;return;}}o.textContent='Checking sightings near you…';o.hidden=false;navigator.geolocation.getCurrentPosition(async({{coords}})=>{{try{{const d=await fetch('{url('/data/famous.geojson')}').then(x=>x.json());const hits=(d.features||[]).filter(f=>f.geometry&&f.geometry.coordinates).map(f=>[mi(coords.latitude,coords.longitude,f.geometry.coordinates[1],f.geometry.coordinates[0]),f.properties]).sort((x,y)=>x[0]-y[0]).slice(0,3);o.innerHTML='Closest documented sightings: '+hits.map(([dist,p])=>{{const href=p.u||('{url('/creatures/')}'+p.s+'/');const km=Math.round(dist*1.609);return `<a href="${{href}}">${{(p.n||p.t||'Sighting').replace(/</g,'&lt;')}}</a> (${{Math.round(dist)}} mi / ${{km}} km)`;}}).join(' · ')+' · <a href="{url('/map/')}">Open full map &rarr;</a>';}}catch(e){{o.textContent='Could not load nearby sightings right now.';}}}},()=>{{o.textContent='Location blocked. Browse US states, Canada, or the full map above.';}},{{timeout:10000,maximumAge:600000}});}});}})();</script>
+    <p class="home-where">Browse: <a href="{url('/near-me/')}">Sightings near me</a> · <a href="{url('/us/')}">US states</a> · <a href="{url('/canada/')}">Canada</a> · <a href="{url('/on-this-day/')}" data-otd-today>On this day</a></p>
+    <p class="home-mob-cta"><a class="btn" href="{url('/report/')}"><span class="rb-dot" aria-hidden="true"></span>Report what you saw</a> <a class="btn btn-ghost" href="{url('/map/')}">Open map</a></p>
     </div>
-    <aside class="home-app" aria-label="The Encounter Atlas app">
-      <img class="ha-cards" src="{url('/static/play/app-cards.webp')}" alt="Four Encounter Atlas collector cards: Flying saucer, Mothman, Bigfoot and Loch Ness Monster" width="840" height="532">
-      <p class="ha-txt"><b>New: the free Android app.</b> Sightings near you, an alert when someone reports one close by, and podcasts that keep playing with your screen off.</p>
-      {play_badge('home-hero', 60)}
+    <aside class="home-report-card" aria-label="Report an encounter or open the map">
+      <div class="hrc-top"><strong>Seen something strange?</strong><span class="hrc-live">Live reader map</span></div>
+      <div class="hrc-viz" aria-hidden="true"><span>{len(bluebook) + n_canada:,}+ files &amp; reader pins worldwide</span></div>
+      <div class="hrc-actions">
+        <a class="btn" href="{url('/report/')}"><span class="rb-dot" aria-hidden="true"></span>Report what you saw</a>
+        <a class="btn btn-ghost" href="{url('/map/')}">Open map</a>
+      </div>
+      <p class="hrc-trust">Takes 2 minutes · Anonymous option · No account required</p>
     </aside></div>
     <nav class="tiles" aria-label="Browse by type">{tiles}</nav>
   </div>
 </section>
-{f'<div class="pf-band"><div class="wrap">{listen}</div></div>' if listen else ''}
 <section class="wn-band" aria-labelledby="wn-h"><div class="wrap">
   <div class="nr-head"><div><p class="nr-pill wn-pill">Just added</p><h2 id="wn-h">New on Encounter Atlas</h2></div>
   <p class="nr-actions"><a class="btn btn-sm" href="{url('/new/')}">Everything new</a></p></div>
@@ -1912,7 +1961,30 @@ def build_home(creatures, n_points, bluebook, military):
     <div class="nr-list"></div>
   </div>
 </section>''' if EA_API else ''}
-<div class="band band-mist nl-band home-nl"><div class="wrap">{signup_box('home')}</div></div>
+<div class="band band-mist"><div class="wrap">
+  <div class="sec-head-row">
+    <div><h2>Meet the locals</h2><p class="lede-dark">Every creature has its other names, what witnesses report and the cases that made it famous.</p></div>
+    <a class="btn btn-sm btn-quiet" href="{url('/creatures/')}">All {len(creatures)} creatures &rarr;</a>
+  </div>
+  <div class="crit-grid home-crits">{cards}</div>
+
+  <section class="rep-push" aria-labelledby="rep-push-h">
+    <div class="rep-push-main">
+      <p class="nr-pill wn-pill">Reader reports</p>
+      <h2 id="rep-push-h">Seen something you can't explain?</h2>
+      <p>Add your sighting to the map. Whether it happened last night or twenty years ago, real witness reports are what make the atlas useful.</p>
+      <ul class="rep-perks"><li>Takes 2 minutes</li><li>Stay anonymous if you want</li><li>Photos optional</li></ul>
+      <p class="rep-push-actions"><a class="btn" href="{url('/report/')}"><span class="rb-dot" aria-hidden="true"></span>Submit an encounter</a>
+      <a class="btn btn-ghost" href="{url('/reports/' if EA_API else '/stories/')}">{'Read latest reader reports' if EA_API else 'Read witness stories'}</a></p>
+    </div>
+    <div class="rep-push-notes">
+      <div class="rep-note"><strong>Your exact spot stays private</strong><span>The public map rounds locations to about 5 km so nobody's home or private land is ever pinpointed.</span></div>
+      <div class="rep-note"><strong>Every report is read by a person</strong><span>Real moderation keeps spam and AI fakes off the map before anything goes live.</span></div>
+    </div>
+  </section>
+
+  <div class="home-nl-wrap">{signup_box('home')}</div>
+</div></div>
 <section class="map-block" aria-label="Encounter map">
   <div class="wrap">
     <div class="map-block-head">
@@ -1929,42 +2001,39 @@ def build_home(creatures, n_points, bluebook, military):
     <h2>Near you</h2>
     <ol class="timeline near-list"></ol>
   </div>
-  <div class="this-month">
-    <h2>This month in the Air Force files</h2>
-    <p class="lede-dark">UFO reports the Air Force logged in <span class="month-name">this month</span>, 1947 to 1969.</p>
-    <ol class="timeline cases month-list"><li><span class="yr"></span><span>Loading...</span></li></ol>
+  <div class="sec-head-row">
+    <div><h2>From the archives this {MONTHS[mon]}</h2><p class="lede-dark">Declassified Air Force files and pre-1927 newspaper clippings from this month in history.</p></div>
   </div>
-  <h2>Meet the locals</h2>
-  <p class="lede-dark">Every creature has its other names, what witnesses report and the cases that made it famous.</p>
-  <div class="crit-grid home-crits">{cards}</div>
-  <p><a href="{url('/creatures/')}">See all {len(creatures)} creatures</a></p>
-  {f"""<h2>This month in old newspapers</h2>
-  <p class="lede-dark">Sea serpents, wild men and phantom airships reported in {MONTHS[mon]}, from American papers printed before 1927.</p>
-  <ol class="timeline cases">{news_html}</ol>
-  <p><a href="{url('/history/')}">All {len(hist)} old newspaper reports</a></p>""" if news_html else ''}
-  <h2>Keep exploring</h2>
+  <div class="arch-grid">
+    <div class="arch-box this-month">
+      <h3>Air Force Blue Book files</h3>
+      <p class="arch-sub">UFO reports the Air Force logged in <span class="month-name">{MONTHS[mon]}</span>, 1947 to 1969.</p>
+      <ol class="timeline cases month-list arch-list"><li><span class="yr"></span><span>Loading...</span></li></ol>
+      <p class="arch-more"><a href="{url('/ufo/blue-book/')}">Open the Air Force files &rarr;</a></p>
+    </div>
+    {f'''<div class="arch-box">
+      <h3>Old newspaper reports</h3>
+      <p class="arch-sub">Sea serpents, wild men and phantom airships reported in {MONTHS[mon]}, before 1927.</p>
+      <ol class="timeline cases arch-list">{news_html}</ol>
+      <p class="arch-more"><a href="{url('/history/')}">All {len(hist)} old newspaper reports &rarr;</a></p>
+    </div>''' if news_html else ''}
+  </div>
+  <h2 style="margin-top:2.2rem;">Keep exploring</h2>
   <nav class="tiles home-explore" aria-label="More to explore">{explore_html}</nav>
 </div></div>
-<div class="band band-dark"><div class="wrap split split-3">
-  <div>
-    {icon('folder', 'ico ico-lg')}
-    <h2>The Air Force kept files</h2>
-    <p>Project Blue Book collected {len(bluebook):,} UFO reports between 1947 and 1969. Find the ones from your state, read the original scans, and see where they cluster.</p>
-    <p><a class="btn" href="{url('/ufo/blue-book/')}">Open the Air Force files</a></p>
-  </div>
-  <div>
-    {icon('ufo-globe', 'ico ico-lg')}
-    <h2>Canada's UFO sightings</h2>
-    <p>{n_canada:,} reports from every province and territory since 1989, from the Canadian UFO Survey. See your town's sightings and the ones nobody could explain.</p>
-    <p><a class="btn" href="{url('/ufo/canada/')}">Open the Canada map</a></p>
-    <p><a href="{url('/canada/')}">Sasquatch, lake monsters and more in Canada</a></p>
-  </div>
-  <div>
-    {icon('military', 'ico ico-lg')}
-    <h2>Military encounters</h2>
-    <p>Foo fighters over Germany, radar returns over the White House, a Tic Tac off San Diego. The cases pilots and soldiers reported.</p>
-    <p><a class="btn" href="{url('/military/')}">Read the cases</a></p>
-  </div>
+<div class="band band-dark home-bottom-band"><div class="wrap">
+  {listen}
+  <aside class="home-app-strip" aria-label="The Encounter Atlas Android app">
+    <div class="has-left">
+      <img class="has-cards" src="{url('/static/play/app-cards.webp')}" alt="Four Encounter Atlas collector cards: Flying saucer, Mothman, Bigfoot and Loch Ness Monster" width="840" height="532" loading="lazy">
+      <div>
+        <p class="has-kick">Free Android app</p>
+        <h2>Take Encounter Atlas into the field</h2>
+        <p>Sightings near you, nearby report alerts, collector cards, and podcasts that keep playing with your screen off.</p>
+      </div>
+    </div>
+    {play_badge('home-strip', 52)}
+  </aside>
 </div></div>
 <script src="{url('/static/home.js')}" defer></script>'''
     write('/', page('/', 'Encounter Atlas: Bigfoot, UFO and cryptid sightings mapped', body,
