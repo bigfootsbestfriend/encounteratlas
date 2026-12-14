@@ -59,9 +59,9 @@ class E:
         return self.u(self.BASE + x['slug'] + '/')
 
     def mark(self, x):
-        """The case's first related creature's silhouette, else a grey alien."""
+        """The case's first related creature's painted badge, else a grey alien."""
         cr = self.c.by_slug.get((x['creatures'] or ['grey-aliens'])[0]) or self.c.by_slug.get('grey-aliens')
-        return f'<span class="badge badge-md art cat-{cr["cat"]}"><img src="{self.u("/static/" + cr["art"] + ".svg")}" alt="" width="64" height="64" loading="lazy"></span>' if cr and cr.get('art') else ''
+        return self.c.badge(cr, 'md') if cr else ''
 
     def pill(self, x):
         return f'<span class="ce-pill s-{x["status"]}">{STATUS[x["status"]][0]}</span>'
@@ -126,6 +126,10 @@ class E:
     def case(self, x):
         c, e = self.c, self.e
         paras = ''.join(f'<p>{c.md_links(p)}</p>' for p in x['body'])
+        secs = ''.join(f'<h2>{e(s["h"])}</h2>' + ''.join(f'<p>{c.md_links(p)}</p>' for p in s['p']) for s in x.get('sections', []))
+        cfaq = x.get('faq', [])
+        faq_html = ('<section class="blk blk-faq"><h2 id="questions">Questions people ask</h2><div class="faq-list">'
+                    + ''.join(f'<div class="faq-item"><h3>{e(f["q"])}</h3><p>{c.md_links(f["a"])}</p></div>' for f in cfaq) + '</div></section>') if cfaq else ''
         off = ''.join(f'<li><b>{e(o["agency"])}</b> {e(o["note"])}</li>' for o in x.get('official', []))
         if x.get('bluebook'):
             off += (f'<li><b>Project Blue Book folder</b> <a href="https://catalog.archives.gov/id/{int(x["bluebook"])}" rel="noopener">'
@@ -149,7 +153,7 @@ class E:
   </div>
 </div></section>
 {self.case_top(x)}<div class="band band-mist"><div class="wrap ce-body">
-  <article class="prose">{paras}</article>
+  <article class="prose">{paras}{secs}{faq_html}</article>
   <aside class="ce-side">
     <div class="ce-facts">
       <p><b>Status</b>{self.pill(x)}<small>{e(x.get('status_note') or STATUS[x['status']][1])}</small></p>
@@ -168,5 +172,11 @@ class E:
   <nav class="ce-pns" aria-label="More cases">{pn}</nav>
   <p><a href="{self.u(self.BASE)}">All {len(self.cases)} {self.LABEL.lower()}</a></p>
 </div></div>'''
+        import re
+        plain = lambda s: re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', s)
+        ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': f['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': plain(f['a'])}} for f in cfaq]}] if cfaq else None
         c.write(self.BASE + x['slug'] + '/', c.page(self.BASE + x['slug'] + '/', x.get('seo_title') or self.title(x), body,
-                                                         x.get('seo_desc') or x['summary'], body_class='encounters', head_extra=self.head, article={'updated': x.get('updated')}))
+                                                         x.get('seo_desc') or x['summary'], body_class='encounters',
+                                                         head_extra=self.head + (f'<link rel="stylesheet" href="{self.u("/static/creature-ia.css")}">' if cfaq else ''),
+                                                         ld=ld, article={'updated': x.get('updated')}))

@@ -195,6 +195,8 @@ GEM_ICONS = {
     'thunderbird': '/static/cards/thumb/thunderbird.webp',
     'orbs': '/static/cards/thumb/ufo-orbs.webp',
     'airship': '/static/cards/thumb/mystery-airships.webp',
+    'worm': '/static/cards/thumb/mongolian-death-worm.webp',
+    'other': '/static/cards/thumb/mongolian-death-worm.webp',
 }
 
 
