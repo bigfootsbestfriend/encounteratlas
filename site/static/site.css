@@ -1107,12 +1107,12 @@ body { overflow-x: clip; }
 
 /* Gemini-illustrated category tile emblem icons (/, /search/) + site-wide painted badges */
 .cat-img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; display: block; flex: none;
-  border: 1px solid rgba(242, 179, 61, .22); background: var(--spruce); transition: transform .18s ease, border-color .18s ease; }
+  border: 1px solid rgba(242, 179, 61, .32); background: radial-gradient(circle at 50% 38%, #F2ECDC 0%, #DFD7C2 100%); transition: transform .18s ease, border-color .18s ease; }
 .tile:hover .cat-img { transform: translateY(-2px); border-color: var(--lantern); }
-.gem-ico { border-radius: 22%; object-fit: cover; display: inline-block; flex: none; background: var(--spruce); border: 1px solid rgba(242, 179, 61, .22); }
-.badge-gem { padding: 0 !important; overflow: hidden; border: 1.5px solid rgba(242, 179, 61, .35); background: var(--spruce); }
+.gem-ico { border-radius: 22%; object-fit: cover; display: inline-block; flex: none; background: radial-gradient(circle at 50% 38%, #F2ECDC 0%, #DFD7C2 100%); border: 1px solid rgba(242, 179, 61, .32); }
+.badge-gem { padding: 0 !important; overflow: hidden; border: 1.5px solid rgba(242, 179, 61, .45); background: radial-gradient(circle at 50% 38%, #F2ECDC 0%, #DFD7C2 100%); }
 .badge-gem img, .mini-gem img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: inherit; }
-.mini-gem { padding: 0 !important; overflow: hidden; border-radius: 50%; }
+.mini-gem { padding: 0 !important; overflow: hidden; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #F2ECDC 0%, #DFD7C2 100%); }
 .hh-ico .gem-ico { width: 100%; height: 100%; border-radius: 50%; border: 0; }
 @media (max-width: 999px) {
   .cat-img { width: 44px; height: 44px; border-radius: 9px; }
