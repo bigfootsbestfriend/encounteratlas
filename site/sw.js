@@ -2,7 +2,7 @@
 // 2.5 s) the last saved copy shows instead, and offline falls back to it too,
 // static files and map data cache-first. Map tiles are left to the browser cache.
 // Also: sighting-alert notifications (push), and waking the report form when a report queued with no signal can go.
-const V = 'ea-v162';
+const V = 'ea-v163';
 const BASE = new URL(self.registration.scope).pathname.replace(/\/$/, '');
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(V).then((c) => c.addAll([BASE + '/', BASE + '/map/', BASE + '/near-me/', BASE + '/report/', BASE + '/static/site.css', BASE + '/static/map.js',
@@ -28,7 +28,7 @@ self.addEventListener('fetch', (e) => {
     const saved = () => caches.match(e.request, { ignoreSearch: true });
     // Offline: the last copy of this page (ignoring ?source=app and the like), else the app home, else the home page.
     const fallback = () => saved().then((r) => r || caches.match(BASE + (u.pathname.startsWith(BASE + '/near-me/') ? '/near-me/' : '/')));
-    const net = Promise.resolve(e.preloadResponse).then((pre) => pre || fetch(e.request)).then((r) => {
+    const net = Promise.resolve(e.preloadResponse).then((pre) => pre || fetch(e.request, { cache: 'no-cache' })).then((r) => {
       if (r && r.ok) { const copy = r.clone(); caches.open(V).then((c) => c.put(e.request, copy)); }
       return r;
     });

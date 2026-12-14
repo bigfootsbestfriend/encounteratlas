@@ -1096,3 +1096,22 @@ select { max-width: 100%; }
 .uh-sublinks { margin: .8rem 0 0; font-size: .92rem; color: var(--muted-d); display: flex; flex-wrap: wrap; gap: .35rem .85rem; }
 .uh-sublinks a { color: var(--lichen); text-decoration: underline; text-underline-offset: 3px; }
 .uh-sublinks a:hover { color: var(--lantern-2); }
+
+/* Crisp custom category tile icon badges (/, /search/) */
+.cat-ico-wrap { width: 44px; height: 44px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; flex: none;
+  background: color-mix(in srgb, currentColor 14%, transparent); border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+  transition: transform .18s ease, background .18s ease; }
+.cat-svg { width: 28px; height: 28px; display: block; }
+.tile:hover .cat-ico-wrap { transform: translateY(-2px); background: color-mix(in srgb, currentColor 24%, transparent); }
+.cat-hominid .cat-ico-wrap { color: var(--c-hominid); }
+.cat-canid .cat-ico-wrap { color: var(--c-canid); }
+.cat-winged .cat-ico-wrap { color: var(--c-winged); }
+.cat-aquatic .cat-ico-wrap { color: var(--c-aquatic); }
+.cat-entity .cat-ico-wrap { color: var(--c-entity); }
+.cat-fae .cat-ico-wrap { color: var(--c-fae); }
+.cat-ufo .cat-ico-wrap { color: var(--c-ufo); }
+.tile-mil .cat-ico-wrap { color: #7CC4E0; }
+@media (max-width: 720px) {
+  .cat-ico-wrap { width: 40px; height: 40px; border-radius: 10px; }
+  .cat-svg { width: 25px; height: 25px; }
+}

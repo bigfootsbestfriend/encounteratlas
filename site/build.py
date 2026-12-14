@@ -161,6 +161,16 @@ def url(path):
 ICON_ART = json.load(open(os.path.join(ROOT, 'data', 'icon_art.json'))) if os.path.exists(os.path.join(ROOT, 'data', 'icon_art.json')) else {}
 
 
+def cat_tile_icon(cat):
+    """Crisp custom field-guide SVG badge for the 8 hero category tiles (/, /search/)."""
+    p = os.path.join(STATIC, 'icons', f'cat-{cat}.svg')
+    if not os.path.exists(p):
+        return tile_icon(cat)
+    svg = open(p, encoding='utf-8').read().strip()
+    svg = svg.replace('<svg ', '<svg class="cat-svg" aria-hidden="true" focusable="false" ', 1)
+    return f'<span class="cat-ico-wrap">{svg}</span>'
+
+
 def tile_icon(name):
     """Tile icon with the silhouette scaled to a shared optical size (equal bounding-box area, never past the box)."""
     tag = icon(name)
@@ -1898,9 +1908,9 @@ def build_home(creatures, n_points, bluebook, military):
     by_s = {c['slug']: c for c in creatures}
     featured = [by_s[s] for s in featured_order if s in by_s]
     cards = ''.join(creature_card(c) for c in featured)
-    tiles = ''.join(f'<a class="tile cat-{cat}" href="{url("/creatures/?cat=" + cat)}">{tile_icon(ic)}<span>{esc(label)}</span></a>'
+    tiles = ''.join(f'<a class="tile cat-{cat}" href="{url("/creatures/?cat=" + cat)}">{cat_tile_icon(cat)}<span>{esc(label)}</span></a>'
                     for cat, ic, label in TILES)
-    tiles += f'<a class="tile tile-mil" href="{url("/military/")}">{tile_icon("military")}<span>Military encounters</span></a>'
+    tiles += f'<a class="tile tile-mil" href="{url("/military/")}">{cat_tile_icon("military")}<span>Military encounters</span></a>'
     build_search_index(creatures, bluebook, military)
     # Compact "Today's listen" podcast strip (site/sections/_podplay.py) for the bottom dark band
     sys.path.insert(0, os.path.join(ROOT, 'site', 'sections'))
