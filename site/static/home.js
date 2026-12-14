@@ -158,7 +158,7 @@
       `<image href="${BASE}/static/${art}.svg" x="22" y="${wet ? 34 : 26}" width="160" height="160"/></g><rect x="6" y="6" width="188" height="188" rx="10" fill="none" stroke="#F3E3B8" stroke-width="4"/></svg>`;
   }
   Promise.all([
-    fetch(sec.dataset.api + '/api/reports?limit=3').then((r) => (r.ok ? r.json() : null)),
+    fetch(sec.dataset.api + '/api/reports?limit=4').then((r) => (r.ok ? r.json() : null)),
     fetch(sec.dataset.index).then((r) => r.json()).catch(() => []),
   ]).then(([d, idx]) => {
     if (!d || !d.reports || !d.reports.length) return;

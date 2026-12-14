@@ -88,7 +88,7 @@
   .nm-mapwrap { max-width: 1120px; margin-left: auto; margin-right: auto; padding: 0 clamp(16px, 3vw, 28px); }
   .nm-legend { padding: 0; }
 }
-@media (min-width: 1000px) { .nm-cards:not(.nm-cards-live) { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1000px) { .nm-cards:not(.nm-cards-live) { grid-template-columns: repeat(2, 1fr); } }
 /* Installed app, full screen: no browser bar, so give the map more of the screen. */
 @media (display-mode: standalone), (display-mode: fullscreen) { .nm-map { height: 68vh; } }
 /* Creature badges in the report cards (badge-sm sizes live in report.css, which this page doesn't load). */
