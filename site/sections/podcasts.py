@@ -285,7 +285,7 @@ def build(ctx):
   <div class="wrap">
     <p class="crumb">Podcasts</p>
     <h1>Podcasts for the strange stuff</h1>
-    <p class="lede">{len(shows)} shows about Bigfoot, Dogman, cryptids, UFOs and the paranormal, with {total_eps:,} episodes between them. We check every one each week, so dead shows drop off and new ones show up.</p>
+    <p class="lede">{len(shows)} shows about Bigfoot, Dogman, cryptids, UFOs and the paranormal, with {total_eps:,} episodes between them. We check every one each week, so dead shows drop off and new ones show up. You can also stream previews and listen free in <a href="https://hauntedairwaves.com/">Haunted Airwaves</a>, our companion paranormal podcast app.</p>
     {f'<p class="pod-jump"><a class="btn" href="#pn-h">{_podplay.PLAY_SVG} Play an episode now</a><span>Or pick a topic:</span></p>' if play_now else ''}
     {topic_tiles()}
   </div>
