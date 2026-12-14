@@ -125,3 +125,9 @@ button.hd:hover { background: var(--spruce-2); }
 
 /* map popup */
 .hc-pop .pop-kind i { width: 10px; height: 10px; border-radius: 50%; background: var(--tc); display: inline-block; }
+
+/* Original newspaper clipping scan inside history cards */
+.hc-clip { margin: .9rem 0 1rem; padding: .75rem; background: #F5EFE0; border: 1px solid #D8C9A6; border-radius: 10px; text-align: center; }
+.hc-clip a { display: inline-block; max-width: 100%; }
+.hc-clip img { display: block; max-height: 440px; width: auto; max-width: 100%; margin: 0 auto; border-radius: 6px; border: 1px solid #C8B58E; box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+.hc-clip figcaption { margin-top: .5rem; font-size: .82rem; color: #5C4F3D; }

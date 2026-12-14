@@ -141,6 +141,13 @@ class H:
             carried = (f'<details class="hc-more"><summary>Also printed in {more} other paper{"s" if more > 1 else ""}</summary>'
                        f'<ul>{items}</ul></details>')
         approx = ' <span class="hc-approx" title="Map pin marks the nearest town or the general area">approx.</span>' if x.get('approx') else ''
+        clip_rel = f'/static/clippings/{x["id"]}.webp'
+        clip = ''
+        if os.path.exists(os.path.join(c.ROOT, 'site', clip_rel.lstrip('/'))):
+            cu = self.u(clip_rel)
+            clip = (f'<figure class="hc-clip"><a href="{cu}" target="_blank" rel="noopener">'
+                    f'<img src="{cu}" alt="Original newspaper clipping: {e(x["title"])} ({e(p0["paper"])}, {e(dateline(p0["date"]))})" loading="lazy" decoding="async">'
+                    f'</a><figcaption>Original clipping · {e(p0["paper"])}, {e(dateline(p0["date"]))} (tap to enlarge)</figcaption></figure>')
         names = ' '.join([x['title'], x.get('place', ''), x.get('state', ''), TOPICS[k][1]] + [p['paper'] for p in x['papers']]).lower()
         return f'''<article class="hc t-{k}" id="h-{e(x['id'])}" data-k="{k}" data-dec="{x['date'][:3]}0" data-names="{e(names)}">
   <header class="hc-mast"><span class="hc-paper">{e(p0['paper'])}</span><span class="hc-rule"></span>
@@ -148,7 +155,7 @@ class H:
   <h3 class="hc-title">{e(x['title'])}</h3>
   <p class="hc-where">{c.icon('q-pin', 'ico')}<span>{e(x['place'])}{approx} · {e(dateline(x['date']))}</span></p>
   <p class="hc-sum">{e(x['summary'])}</p>
-  {quote}{hoax}
+  {clip}{quote}{hoax}
   <footer class="hc-foot">{topic}{crit}<a class="hc-orig" href="{e(p0['url'])}" rel="noopener">{c.icon('newspaper', 'ico')}Read the original page</a></footer>
   {carried}
 </article>'''
