@@ -336,8 +336,8 @@ def build(ctx):
             f'<link rel="stylesheet" href="{U("/static/nearme.css")}">' + (_podplay.head(ctx) if listen else '') +
             f'<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/{MAPLIBRE}/maplibre-gl.min.js" defer></script>'
             f'<script src="{U("/static/nearme.js")}" defer></script>')
-    ctx.write('/near-me/', ctx.page('/near-me/', 'UFO and cryptid sightings near me', body,
-                                    'See UFO, Bigfoot and cryptid sightings near you: recent reader reports plus Air Force, FAA and Canadian UFO Survey files, anywhere in the world.',
+    ctx.write('/near-me/', ctx.page('/near-me/', 'UFO & Bigfoot sightings near me: live map and official files', body,
+                                    'Search UFO, Bigfoot and cryptid sightings near you on one live map: recent reader reports plus 11,800+ Air Force, FAA and Canadian UFO Survey files.',
                                     body_class='nearme', head_extra=head, viewport_fit=True))
 
     sp = os.path.join(ctx.OUT, 'data', 'search.json')
