@@ -11,7 +11,19 @@ from contact import _form, _head
 CHARTS = [('Project_Blue_Book_UFO_sightings_by_year_1947-1969.svg', 'UFO sightings reported to the US Air Force each year, 1947 to 1969',
            'From the Air Force\'s own fact sheet: 12,618 sightings, 701 left unidentified.'),
           ('Official_UFO_programmes_by_country.svg', 'Official UFO programmes by country, 1946 to today',
-           'Every government programme on our programmes page, as a timeline.')]
+           'Every government programme on our programmes page, as a timeline.'),
+          ('Project_Blue_Book_case_files_by_month.svg', 'Project Blue Book case files by month',
+           '10,158 dated National Archives case files peak in August (1,178) and July (1,143) and bottom out in December (617).'),
+          ('Project_Blue_Book_case_files_by_US_state.svg', 'Project Blue Book case files by US state',
+           '8,599 mapped US case files across 50 states and DC, led by Ohio (1,060), California (794) and New York (595).'),
+          ('Project_Blue_Book_unidentified_share_by_year_1947-1969.svg', 'Project Blue Book unidentified share by year, 1947 to 1969',
+           'Share of 12,618 Air Force sightings left unidentified each year, averaging 5.6% overall and peaking at 20.2% in 1952.'),
+          ('Canadian_UFO_Survey_reports_by_year_1989-2025.svg', 'Canadian UFO Survey reports by year, 1989 to 2025',
+           '17,170 Canadian reports over 37 years, with 1,699 (9.9%) classified as unexplained and a peak of 1,402 in 2012.'),
+          ('US_congressional_UFO_hearings_1966-2025.svg', 'US congressional public UFO hearings, 1966 to 2025',
+           'Timeline of all 8 public House and Senate UFO hearings, showing the 54-year gap between 1968 and 2022.'),
+          ('Official_UFO_file_releases_by_country.svg', 'Official UFO file releases by country',
+           '52 official government UFO releases across 13 countries, led by the United States (37), United Kingdom (3) and Canada (2).')]
 
 
 def build(ctx):

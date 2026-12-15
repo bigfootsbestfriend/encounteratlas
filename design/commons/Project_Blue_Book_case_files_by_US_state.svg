@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1278" viewBox="0 0 1000 1278" font-family="DejaVu Sans, Arial, sans-serif">
+<title>Project Blue Book case files by US state</title>
+<rect width="1000" height="1278" fill="#FFFFFF"/>
+<text x="24" y="38" font-size="22" font-weight="bold" fill="#222222">Project Blue Book case files by US state</text>
+<text x="24" y="64" font-size="14" fill="#555555">8,599 mapped US case files across 51 jurisdictions (50 states and DC). Led by Ohio (1,060), California (794) and New York (595).</text>
+<line x1="175.0" x2="175.0" y1="102" y2="1230" stroke="#DDDDDD" stroke-width="1"/>
+<text x="175.0" y="95" font-size="12" text-anchor="middle" fill="#555555">0</text>
+<line x1="301.7" x2="301.7" y1="102" y2="1230" stroke="#DDDDDD" stroke-width="1"/>
+<text x="301.7" y="95" font-size="12" text-anchor="middle" fill="#555555">200</text>
+<line x1="428.3" x2="428.3" y1="102" y2="1230" stroke="#DDDDDD" stroke-width="1"/>
+<text x="428.3" y="95" font-size="12" text-anchor="middle" fill="#555555">400</text>
+<line x1="555.0" x2="555.0" y1="102" y2="1230" stroke="#DDDDDD" stroke-width="1"/>
+<text x="555.0" y="95" font-size="12" text-anchor="middle" fill="#555555">600</text>
+<line x1="681.7" x2="681.7" y1="102" y2="1230" stroke="#DDDDDD" stroke-width="1"/>
+<text x="681.7" y="95" font-size="12" text-anchor="middle" fill="#555555">800</text>
+<line x1="808.3" x2="808.3" y1="102" y2="1230" stroke="#DDDDDD" stroke-width="1"/>
+<text x="808.3" y="95" font-size="12" text-anchor="middle" fill="#555555">1,000</text>
+<line x1="935.0" x2="935.0" y1="102" y2="1230" stroke="#DDDDDD" stroke-width="1"/>
+<text x="935.0" y="95" font-size="12" text-anchor="middle" fill="#555555">1,200</text>
+<text x="165" y="121" font-size="12" text-anchor="end" fill="#222222">Ohio</text>
+<rect x="175.0" y="110" width="671.3" height="15" fill="#C0392B"><title>Ohio: 1,060 case files</title></rect>
+<text x="852.3" y="121" font-size="11.5" fill="#222222" font-weight="bold">1,060</text>
+<text x="165" y="143" font-size="12" text-anchor="end" fill="#222222">California</text>
+<rect x="175.0" y="132" width="502.9" height="15" fill="#9DB7C9"><title>California: 794 case files</title></rect>
+<text x="683.9" y="143" font-size="11.5" fill="#444444">794</text>
+<text x="165" y="165" font-size="12" text-anchor="end" fill="#222222">New York</text>
+<rect x="175.0" y="154" width="376.8" height="15" fill="#9DB7C9"><title>New York: 595 case files</title></rect>
+<text x="557.8" y="165" font-size="11.5" fill="#444444">595</text>
+<text x="165" y="187" font-size="12" text-anchor="end" fill="#222222">Texas</text>
+<rect x="175.0" y="176" width="323.0" height="15" fill="#9DB7C9"><title>Texas: 510 case files</title></rect>
+<text x="504.0" y="187" font-size="11.5" fill="#444444">510</text>
+<text x="165" y="209" font-size="12" text-anchor="end" fill="#222222">Pennsylvania</text>
+<rect x="175.0" y="198" width="205.2" height="15" fill="#9DB7C9"><title>Pennsylvania: 324 case files</title></rect>
+<text x="386.2" y="209" font-size="11.5" fill="#444444">324</text>
+<text x="165" y="231" font-size="12" text-anchor="end" fill="#222222">Florida</text>
+<rect x="175.0" y="220" width="200.1" height="15" fill="#9DB7C9"><title>Florida: 316 case files</title></rect>
+<text x="381.1" y="231" font-size="11.5" fill="#444444">316</text>
+<text x="165" y="253" font-size="12" text-anchor="end" fill="#222222">Illinois</text>
+<rect x="175.0" y="242" width="159.6" height="15" fill="#9DB7C9"><title>Illinois: 252 case files</title></rect>
+<text x="340.6" y="253" font-size="11.5" fill="#444444">252</text>
+<text x="165" y="275" font-size="12" text-anchor="end" fill="#222222">Michigan</text>
+<rect x="175.0" y="264" width="155.2" height="15" fill="#9DB7C9"><title>Michigan: 245 case files</title></rect>
+<text x="336.2" y="275" font-size="11.5" fill="#444444">245</text>
+<text x="165" y="297" font-size="12" text-anchor="end" fill="#222222">New Mexico</text>
+<rect x="175.0" y="286" width="143.8" height="15" fill="#9DB7C9"><title>New Mexico: 227 case files</title></rect>
+<text x="324.8" y="297" font-size="11.5" fill="#444444">227</text>
+<text x="165" y="319" font-size="12" text-anchor="end" fill="#222222">Massachusetts</text>
+<rect x="175.0" y="308" width="127.3" height="15" fill="#9DB7C9"><title>Massachusetts: 201 case files</title></rect>
+<text x="308.3" y="319" font-size="11.5" fill="#444444">201</text>
+<text x="165" y="341" font-size="12" text-anchor="end" fill="#222222">Washington</text>
+<rect x="175.0" y="330" width="126.7" height="15" fill="#9DB7C9"><title>Washington: 200 case files</title></rect>
+<text x="307.7" y="341" font-size="11.5" fill="#444444">200</text>
+<text x="165" y="363" font-size="12" text-anchor="end" fill="#222222">Virginia</text>
+<rect x="175.0" y="352" width="124.8" height="15" fill="#9DB7C9"><title>Virginia: 197 case files</title></rect>
+<text x="305.8" y="363" font-size="11.5" fill="#444444">197</text>
+<text x="165" y="385" font-size="12" text-anchor="end" fill="#222222">Missouri</text>
+<rect x="175.0" y="374" width="124.1" height="15" fill="#9DB7C9"><title>Missouri: 196 case files</title></rect>
+<text x="305.1" y="385" font-size="11.5" fill="#444444">196</text>
+<text x="165" y="407" font-size="12" text-anchor="end" fill="#222222">Colorado</text>
+<rect x="175.0" y="396" width="120.3" height="15" fill="#9DB7C9"><title>Colorado: 190 case files</title></rect>
+<text x="301.3" y="407" font-size="11.5" fill="#444444">190</text>
+<text x="165" y="429" font-size="12" text-anchor="end" fill="#222222">Indiana</text>
+<rect x="175.0" y="418" width="116.5" height="15" fill="#9DB7C9"><title>Indiana: 184 case files</title></rect>
+<text x="297.5" y="429" font-size="11.5" fill="#444444">184</text>
+<text x="165" y="451" font-size="12" text-anchor="end" fill="#222222">New Jersey</text>
+<rect x="175.0" y="440" width="111.5" height="15" fill="#9DB7C9"><title>New Jersey: 176 case files</title></rect>
+<text x="292.5" y="451" font-size="11.5" fill="#444444">176</text>
+<text x="165" y="473" font-size="12" text-anchor="end" fill="#222222">Maryland</text>
+<rect x="175.0" y="462" width="107.7" height="15" fill="#9DB7C9"><title>Maryland: 170 case files</title></rect>
+<text x="288.7" y="473" font-size="11.5" fill="#444444">170</text>
+<text x="165" y="495" font-size="12" text-anchor="end" fill="#222222">Wisconsin</text>
+<rect x="175.0" y="484" width="105.8" height="15" fill="#9DB7C9"><title>Wisconsin: 167 case files</title></rect>
+<text x="286.8" y="495" font-size="11.5" fill="#444444">167</text>
+<text x="165" y="517" font-size="12" text-anchor="end" fill="#222222">Oregon</text>
+<rect x="175.0" y="506" width="104.5" height="15" fill="#9DB7C9"><title>Oregon: 165 case files</title></rect>
+<text x="285.5" y="517" font-size="11.5" fill="#444444">165</text>
+<text x="165" y="539" font-size="12" text-anchor="end" fill="#222222">Georgia</text>
+<rect x="175.0" y="528" width="103.9" height="15" fill="#9DB7C9"><title>Georgia: 164 case files</title></rect>
+<text x="284.9" y="539" font-size="11.5" fill="#444444">164</text>
+<text x="165" y="561" font-size="12" text-anchor="end" fill="#222222">Minnesota</text>
+<rect x="175.0" y="550" width="96.3" height="15" fill="#9DB7C9"><title>Minnesota: 152 case files</title></rect>
+<text x="277.3" y="561" font-size="11.5" fill="#444444">152</text>
+<text x="165" y="583" font-size="12" text-anchor="end" fill="#222222">Louisiana</text>
+<rect x="175.0" y="572" width="84.2" height="15" fill="#9DB7C9"><title>Louisiana: 133 case files</title></rect>
+<text x="265.2" y="583" font-size="11.5" fill="#444444">133</text>
+<text x="165" y="605" font-size="12" text-anchor="end" fill="#222222">Arizona</text>
+<rect x="175.0" y="594" width="79.2" height="15" fill="#9DB7C9"><title>Arizona: 125 case files</title></rect>
+<text x="260.2" y="605" font-size="11.5" fill="#444444">125</text>
+<text x="165" y="627" font-size="12" text-anchor="end" fill="#222222">Alaska</text>
+<rect x="175.0" y="616" width="76.0" height="15" fill="#9DB7C9"><title>Alaska: 120 case files</title></rect>
+<text x="257.0" y="627" font-size="11.5" fill="#444444">120</text>
+<text x="165" y="649" font-size="12" text-anchor="end" fill="#222222">Iowa</text>
+<rect x="175.0" y="638" width="74.1" height="15" fill="#9DB7C9"><title>Iowa: 117 case files</title></rect>
+<text x="255.1" y="649" font-size="11.5" fill="#444444">117</text>
+<text x="165" y="671" font-size="12" text-anchor="end" fill="#222222">Kentucky</text>
+<rect x="175.0" y="660" width="66.5" height="15" fill="#9DB7C9"><title>Kentucky: 105 case files</title></rect>
+<text x="247.5" y="671" font-size="11.5" fill="#444444">105</text>
+<text x="165" y="693" font-size="12" text-anchor="end" fill="#222222">North Carolina</text>
+<rect x="175.0" y="682" width="65.2" height="15" fill="#9DB7C9"><title>North Carolina: 103 case files</title></rect>
+<text x="246.2" y="693" font-size="11.5" fill="#444444">103</text>
+<text x="165" y="715" font-size="12" text-anchor="end" fill="#222222">Tennessee</text>
+<rect x="175.0" y="704" width="64.6" height="15" fill="#9DB7C9"><title>Tennessee: 102 case files</title></rect>
+<text x="245.6" y="715" font-size="11.5" fill="#444444">102</text>
+<text x="165" y="737" font-size="12" text-anchor="end" fill="#222222">Maine</text>
+<rect x="175.0" y="726" width="60.8" height="15" fill="#9DB7C9"><title>Maine: 96 case files</title></rect>
+<text x="241.8" y="737" font-size="11.5" fill="#444444">96</text>
+<text x="165" y="759" font-size="12" text-anchor="end" fill="#222222">Alabama</text>
+<rect x="175.0" y="748" width="58.9" height="15" fill="#9DB7C9"><title>Alabama: 93 case files</title></rect>
+<text x="239.9" y="759" font-size="11.5" fill="#444444">93</text>
+<text x="165" y="781" font-size="12" text-anchor="end" fill="#222222">Nevada</text>
+<rect x="175.0" y="770" width="58.9" height="15" fill="#9DB7C9"><title>Nevada: 93 case files</title></rect>
+<text x="239.9" y="781" font-size="11.5" fill="#444444">93</text>
+<text x="165" y="803" font-size="12" text-anchor="end" fill="#222222">Oklahoma</text>
+<rect x="175.0" y="792" width="51.3" height="15" fill="#9DB7C9"><title>Oklahoma: 81 case files</title></rect>
+<text x="232.3" y="803" font-size="11.5" fill="#444444">81</text>
+<text x="165" y="825" font-size="12" text-anchor="end" fill="#222222">Kansas</text>
+<rect x="175.0" y="814" width="50.7" height="15" fill="#9DB7C9"><title>Kansas: 80 case files</title></rect>
+<text x="231.7" y="825" font-size="11.5" fill="#444444">80</text>
+<text x="165" y="847" font-size="12" text-anchor="end" fill="#222222">Nebraska</text>
+<rect x="175.0" y="836" width="43.7" height="15" fill="#9DB7C9"><title>Nebraska: 69 case files</title></rect>
+<text x="224.7" y="847" font-size="11.5" fill="#444444">69</text>
+<text x="165" y="869" font-size="12" text-anchor="end" fill="#222222">West Virginia</text>
+<rect x="175.0" y="858" width="43.7" height="15" fill="#9DB7C9"><title>West Virginia: 69 case files</title></rect>
+<text x="224.7" y="869" font-size="11.5" fill="#444444">69</text>
+<text x="165" y="891" font-size="12" text-anchor="end" fill="#222222">Mississippi</text>
+<rect x="175.0" y="880" width="43.1" height="15" fill="#9DB7C9"><title>Mississippi: 68 case files</title></rect>
+<text x="224.1" y="891" font-size="11.5" fill="#444444">68</text>
+<text x="165" y="913" font-size="12" text-anchor="end" fill="#222222">Montana</text>
+<rect x="175.0" y="902" width="40.5" height="15" fill="#9DB7C9"><title>Montana: 64 case files</title></rect>
+<text x="221.5" y="913" font-size="11.5" fill="#444444">64</text>
+<text x="165" y="935" font-size="12" text-anchor="end" fill="#222222">Connecticut</text>
+<rect x="175.0" y="924" width="39.9" height="15" fill="#9DB7C9"><title>Connecticut: 63 case files</title></rect>
+<text x="220.9" y="935" font-size="11.5" fill="#444444">63</text>
+<text x="165" y="957" font-size="12" text-anchor="end" fill="#222222">South Carolina</text>
+<rect x="175.0" y="946" width="39.3" height="15" fill="#9DB7C9"><title>South Carolina: 62 case files</title></rect>
+<text x="220.3" y="957" font-size="11.5" fill="#444444">62</text>
+<text x="165" y="979" font-size="12" text-anchor="end" fill="#222222">North Dakota</text>
+<rect x="175.0" y="968" width="37.4" height="15" fill="#9DB7C9"><title>North Dakota: 59 case files</title></rect>
+<text x="218.4" y="979" font-size="11.5" fill="#444444">59</text>
+<text x="165" y="1001" font-size="12" text-anchor="end" fill="#222222">District of Columbia</text>
+<rect x="175.0" y="990" width="36.7" height="15" fill="#9DB7C9"><title>District of Columbia: 58 case files</title></rect>
+<text x="217.7" y="1001" font-size="11.5" fill="#444444">58</text>
+<text x="165" y="1023" font-size="12" text-anchor="end" fill="#222222">Arkansas</text>
+<rect x="175.0" y="1012" width="35.5" height="15" fill="#9DB7C9"><title>Arkansas: 56 case files</title></rect>
+<text x="216.5" y="1023" font-size="11.5" fill="#444444">56</text>
+<text x="165" y="1045" font-size="12" text-anchor="end" fill="#222222">Utah</text>
+<rect x="175.0" y="1034" width="29.8" height="15" fill="#9DB7C9"><title>Utah: 47 case files</title></rect>
+<text x="210.8" y="1045" font-size="11.5" fill="#444444">47</text>
+<text x="165" y="1067" font-size="12" text-anchor="end" fill="#222222">Hawaii</text>
+<rect x="175.0" y="1056" width="29.1" height="15" fill="#9DB7C9"><title>Hawaii: 46 case files</title></rect>
+<text x="210.1" y="1067" font-size="11.5" fill="#444444">46</text>
+<text x="165" y="1089" font-size="12" text-anchor="end" fill="#222222">New Hampshire</text>
+<rect x="175.0" y="1078" width="26.6" height="15" fill="#9DB7C9"><title>New Hampshire: 42 case files</title></rect>
+<text x="207.6" y="1089" font-size="11.5" fill="#444444">42</text>
+<text x="165" y="1111" font-size="12" text-anchor="end" fill="#222222">South Dakota</text>
+<rect x="175.0" y="1100" width="25.3" height="15" fill="#9DB7C9"><title>South Dakota: 40 case files</title></rect>
+<text x="206.3" y="1111" font-size="11.5" fill="#444444">40</text>
+<text x="165" y="1133" font-size="12" text-anchor="end" fill="#222222">Idaho</text>
+<rect x="175.0" y="1122" width="22.8" height="15" fill="#9DB7C9"><title>Idaho: 36 case files</title></rect>
+<text x="203.8" y="1133" font-size="11.5" fill="#444444">36</text>
+<text x="165" y="1155" font-size="12" text-anchor="end" fill="#222222">Wyoming</text>
+<rect x="175.0" y="1144" width="22.8" height="15" fill="#9DB7C9"><title>Wyoming: 36 case files</title></rect>
+<text x="203.8" y="1155" font-size="11.5" fill="#444444">36</text>
+<text x="165" y="1177" font-size="12" text-anchor="end" fill="#222222">Delaware</text>
+<rect x="175.0" y="1166" width="15.2" height="15" fill="#9DB7C9"><title>Delaware: 24 case files</title></rect>
+<text x="196.2" y="1177" font-size="11.5" fill="#444444">24</text>
+<text x="165" y="1199" font-size="12" text-anchor="end" fill="#222222">Vermont</text>
+<rect x="175.0" y="1188" width="13.9" height="15" fill="#9DB7C9"><title>Vermont: 22 case files</title></rect>
+<text x="194.9" y="1199" font-size="11.5" fill="#444444">22</text>
+<text x="165" y="1221" font-size="12" text-anchor="end" fill="#222222">Rhode Island</text>
+<rect x="175.0" y="1210" width="3.2" height="15" fill="#9DB7C9"><title>Rhode Island: 5 case files</title></rect>
+<text x="184.2" y="1221" font-size="11.5" fill="#444444">5</text>
+<line x1="175" x2="175" y1="102" y2="1230" stroke="#222222" stroke-width="1.5"/>
+<text x="24" y="1264" font-size="11.5" fill="#666666">Source: US National Archives Project Blue Book microfilm, mapped at encounteratlas.com/ufo/blue-book/ (Encounter Atlas, CC BY-SA 4.0).</text>
+</svg>

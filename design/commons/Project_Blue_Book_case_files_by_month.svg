@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560" font-family="DejaVu Sans, Arial, sans-serif">
+<title>Project Blue Book case files by month</title>
+<rect width="1000" height="560" fill="#FFFFFF"/>
+<text x="80" y="38" font-size="22" font-weight="bold" fill="#222222">Project Blue Book case files by month</text>
+<text x="80" y="64" font-size="14" fill="#555555">10,158 files with a recorded month (of 10,622 mapped). Peak: Aug (1,178) and Jul (1,143); lowest: Dec (617).</text>
+<line x1="80" x2="970" y1="488.0" y2="488.0" stroke="#DDDDDD" stroke-width="1"/>
+<text x="70" y="493.0" font-size="13" text-anchor="end" fill="#555555">0</text>
+<line x1="80" x2="970" y1="432.0" y2="432.0" stroke="#DDDDDD" stroke-width="1"/>
+<text x="70" y="437.0" font-size="13" text-anchor="end" fill="#555555">200</text>
+<line x1="80" x2="970" y1="376.0" y2="376.0" stroke="#DDDDDD" stroke-width="1"/>
+<text x="70" y="381.0" font-size="13" text-anchor="end" fill="#555555">400</text>
+<line x1="80" x2="970" y1="320.0" y2="320.0" stroke="#DDDDDD" stroke-width="1"/>
+<text x="70" y="325.0" font-size="13" text-anchor="end" fill="#555555">600</text>
+<line x1="80" x2="970" y1="264.0" y2="264.0" stroke="#DDDDDD" stroke-width="1"/>
+<text x="70" y="269.0" font-size="13" text-anchor="end" fill="#555555">800</text>
+<line x1="80" x2="970" y1="208.0" y2="208.0" stroke="#DDDDDD" stroke-width="1"/>
+<text x="70" y="213.0" font-size="13" text-anchor="end" fill="#555555">1,000</text>
+<line x1="80" x2="970" y1="152.0" y2="152.0" stroke="#DDDDDD" stroke-width="1"/>
+<text x="70" y="157.0" font-size="13" text-anchor="end" fill="#555555">1,200</text>
+<line x1="80" x2="970" y1="96.0" y2="96.0" stroke="#DDDDDD" stroke-width="1"/>
+<text x="70" y="101.0" font-size="13" text-anchor="end" fill="#555555">1,400</text>
+<rect x="91.9" y="302.4" width="50.4" height="185.6" fill="#9DB7C9"><title>Jan: 663 case files</title></rect>
+<text x="117.1" y="295.4" font-size="12" text-anchor="middle" fill="#444444">663</text>
+<text x="117.1" y="510.0" font-size="13" text-anchor="middle" fill="#222222">Jan</text>
+<rect x="166.0" y="306.6" width="50.4" height="181.4" fill="#9DB7C9"><title>Feb: 648 case files</title></rect>
+<text x="191.3" y="299.6" font-size="12" text-anchor="middle" fill="#444444">648</text>
+<text x="191.3" y="510.0" font-size="13" text-anchor="middle" fill="#222222">Feb</text>
+<rect x="240.2" y="266.2" width="50.4" height="221.8" fill="#9DB7C9"><title>Mar: 792 case files</title></rect>
+<text x="265.4" y="259.2" font-size="12" text-anchor="middle" fill="#444444">792</text>
+<text x="265.4" y="510.0" font-size="13" text-anchor="middle" fill="#222222">Mar</text>
+<rect x="314.4" y="258.4" width="50.4" height="229.6" fill="#9DB7C9"><title>Apr: 820 case files</title></rect>
+<text x="339.6" y="251.4" font-size="12" text-anchor="middle" fill="#444444">820</text>
+<text x="339.6" y="510.0" font-size="13" text-anchor="middle" fill="#222222">Apr</text>
+<rect x="388.5" y="275.8" width="50.4" height="212.2" fill="#9DB7C9"><title>May: 758 case files</title></rect>
+<text x="413.8" y="268.8" font-size="12" text-anchor="middle" fill="#444444">758</text>
+<text x="413.8" y="510.0" font-size="13" text-anchor="middle" fill="#222222">May</text>
+<rect x="462.7" y="292.6" width="50.4" height="195.4" fill="#9DB7C9"><title>Jun: 698 case files</title></rect>
+<text x="487.9" y="285.6" font-size="12" text-anchor="middle" fill="#444444">698</text>
+<text x="487.9" y="510.0" font-size="13" text-anchor="middle" fill="#222222">Jun</text>
+<rect x="536.9" y="168.0" width="50.4" height="320.0" fill="#9DB7C9"><title>Jul: 1,143 case files</title></rect>
+<text x="562.1" y="161.0" font-size="12" text-anchor="middle" fill="#444444">1,143</text>
+<text x="562.1" y="510.0" font-size="13" text-anchor="middle" fill="#222222">Jul</text>
+<rect x="611.0" y="158.2" width="50.4" height="329.8" fill="#C0392B"><title>Aug: 1,178 case files</title></rect>
+<text x="636.3" y="151.2" font-size="12" text-anchor="middle" fill="#222222" font-weight="bold">1,178</text>
+<text x="636.3" y="510.0" font-size="13" text-anchor="middle" fill="#222222">Aug</text>
+<rect x="685.2" y="226.2" width="50.4" height="261.8" fill="#9DB7C9"><title>Sep: 935 case files</title></rect>
+<text x="710.4" y="219.2" font-size="12" text-anchor="middle" fill="#444444">935</text>
+<text x="710.4" y="510.0" font-size="13" text-anchor="middle" fill="#222222">Sep</text>
+<rect x="759.4" y="238.8" width="50.4" height="249.2" fill="#9DB7C9"><title>Oct: 890 case files</title></rect>
+<text x="784.6" y="231.8" font-size="12" text-anchor="middle" fill="#444444">890</text>
+<text x="784.6" y="510.0" font-size="13" text-anchor="middle" fill="#222222">Oct</text>
+<rect x="833.5" y="203.5" width="50.4" height="284.5" fill="#9DB7C9"><title>Nov: 1,016 case files</title></rect>
+<text x="858.8" y="196.5" font-size="12" text-anchor="middle" fill="#444444">1,016</text>
+<text x="858.8" y="510.0" font-size="13" text-anchor="middle" fill="#222222">Nov</text>
+<rect x="907.7" y="315.2" width="50.4" height="172.8" fill="#9DB7C9"><title>Dec: 617 case files</title></rect>
+<text x="932.9" y="308.2" font-size="12" text-anchor="middle" fill="#444444">617</text>
+<text x="932.9" y="510.0" font-size="13" text-anchor="middle" fill="#222222">Dec</text>
+<line x1="80" x2="970" y1="488.0" y2="488.0" stroke="#222222" stroke-width="1.5"/>
+<text x="80" y="548" font-size="11.5" fill="#666666">Source: US National Archives Project Blue Book microfilm, indexed at encounteratlas.com/ufo/blue-book/ (Encounter Atlas, CC BY-SA 4.0).</text>
+</svg>
